@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laws of Learning Dynamics · Lean map</title><style>
+:root{--ink:#172a35;--accent:#17665d;--line:#d6e3e0}*{box-sizing:border-box}
+body{margin:0;background:#f4f8f7;color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+main,.hero{max-width:1120px;margin:auto;padding:0 24px}header{background:#113b3b;color:#fff;padding:42px 0 30px}header a{color:#a8ede0}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{font-size:clamp(2.4rem,5vw,4.5rem);margin:.25em 0}.eyebrow{color:#a8ede0;text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.8rem}
+a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce830c;outline-offset:3px}h2,h3,p{margin:0 0 .5rem}.summary,.part,.decl,.toolbar{background:white;border:1px solid var(--line);border-radius:12px;margin:20px 0;overflow:hidden}.summary,.toolbar,.decl,.sectionhead{padding:16px}.sectionhead{background:#eaf3ef}.toolbar,.toc,.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stats{margin-bottom:.65rem}.toolbar input,.toolbar select,.toolbar button{font:inherit;padding:.38rem;border:1px solid #819a93;border-radius:5px;background:#fff}.muted,small{color:#526873;font-size:.82rem}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}td,th{border-top:1px solid var(--line);padding:11px;vertical-align:top;overflow-wrap:anywhere}thead th:first-child{width:27%}thead th:nth-child(2){width:100px}th strong{display:block;margin-top:4px}tbody tr:nth-child(even){background:#f7faf9}td p{margin:.35rem 0 0}.badge{border-radius:5px;padding:3px 7px;font-size:.78rem;font-weight:700;white-space:nowrap;display:inline-block}.checked{background:#d6f1e5;color:#124d37}.variant{background:#e0eefc;color:#154978}.partial{background:#fef0d0;color:#694607}
+.sym{display:inline-flex;gap:.4rem;flex-wrap:wrap;margin:0 .55rem .2rem 0}code{font-family:ui-monospace,monospace}pre{overflow:auto;background:#152c32;color:#effbf7;padding:12px;border-radius:8px}tr:target,article:target{outline:3px solid #187162;outline-offset:-3px}[hidden]{display:none!important}
+@media(max-width:650px){main,.hero{padding:0 12px}table,tbody{display:block}thead{clip-path:inset(50%);position:absolute;height:1px}tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}th,td{border:0}td:last-child{grid-column:1/-1;padding-top:0}}@media print{header{background:white;color:black}header a,.eyebrow{color:black}.toolbar,.toc{display:none}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style></head><body><header><div class="hero"><div class="eyebrow">Paper-to-Lean map · all theoretical entries checked</div><h1>Laws of Learning Dynamics</h1><p>Inkee Jung and Siu Cheong Lau, <a href="https://arxiv.org/html/2602.05026v2">Laws of Learning Dynamics and the Core of Learners</a>. Statement links open arXiv v2; each row gives the original and revised TeX source line. The revised manuscript makes the zero-coverage convention explicit.</p></div></header><main><section class="summary"><h2>What Lean checks</h2><div class="stats"><span class="badge checked">22 checked</span><span class="badge variant">0 variant</span><span class="badge partial">0 partial</span></div><p><b>Checked</b> maps the verified mathematical statement. <b>Variant</b> identifies a verified change in formulation or assumptions. <b>Partial</b> shows what is proved and what still needs work. Remarks and experimental evaluation are not included.</p><p>All 22 in-scope mathematical entries are checked. The map describes the representations and hypotheses actually used by Lean. Remarks, expository text, and experimental claims are not part of the verification.</p><p>Newly completed: <a href="#paper-3-16">Proposition 3.16</a>, <a href="#paper-3-18">Definition 3.18</a>, <a href="#paper-4-1">Definition 4.1</a> and <a href="#paper-4-2">Definition 4.2</a>.</p></section><nav class="toc" aria-label="Paper sections"><a href="#sec-2">§2 Model laws</a><a href="#sec-3">§3 Ensemble laws</a><a href="#sec-4">§4 Lifelong learning</a><a href="#source">Lean excerpts</a></nav><section class="toolbar"><label for="q">Search</label><input id="q" type="search" placeholder="Try conservation or 3.19"><label for="f">Status</label><select id="f"><option value="">All statuses</option><option>Checked</option><option>Variant</option><option>Partial</option></select><button id="clear" type="button">Clear</button><small id="count" role="status"></small></section><section class="part" id="sec-2"><div class="sectionhead"><h2>§2 · Laws of learning for one model</h2></div><table><thead><tr><th>Paper statement</th><th>Status</th><th>Lean and scope</th></tr></thead><tbody><tr id="paper-2-1" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm1">Definition 2.1</a><strong>Model and local chart</strong><small>Revised TeX line 244 · arXiv v2 line 240</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-Law"><code>Law</code><small>line 20</small></a> <a class="sym" href="#lean-Model"><code>Model</code><small>line 132</small></a><p>A measurable domain, continuous measurable representation, finite labels containing the truth, and a decision function continuous on the represented image.</p></td></tr><tr id="paper-2-2" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm2">Definition 2.2</a><strong>Normalized entropy</strong><small>Revised TeX line 250 · arXiv v2 line 246</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropy"><code>entropy</code><small>line 43</small></a> <a class="sym" href="#lean-totalEntropy"><code>totalEntropy</code><small>line 146</small></a> <a class="sym" href="#lean-withUncovered"><code>withUncovered</code><small>line 129</small></a><p>Shannon entropy on a finite probability simplex, normalized by log of the label count. The integrated version adds unit cost outside the model domain.</p></td></tr><tr id="paper-2-3" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm3">Definition 2.3</a><strong>Cross entropy and truth loss</strong><small>Revised TeX line 269 · arXiv v2 line 265</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-crossEntropy"><code>crossEntropy</code><small>line 45</small></a> <a class="sym" href="#lean-logLoss"><code>logLoss</code><small>line 48</small></a> <a class="sym" href="#lean-extendedLoss"><code>extendedLoss</code><small>line 53</small></a> <a class="sym" href="#lean-crossEntropy_point"><code>crossEntropy_point</code><small>line 56</small></a> <a class="sym" href="#lean-withUncovered"><code>withUncovered</code><small>line 129</small></a><p>Finite real loss on the interior, with a separate extended loss assigning infinity when the true label has zero probability. The uncovered cost is 1.</p></td></tr><tr id="paper-2-4" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm4">Proposition 2.4</a><strong>Conservation law of learning</strong><small>Revised TeX line 285 · arXiv v2 line 281</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropy_conservation_derivative"><code>entropy_conservation_derivative</code><small>line 174</small></a> <a class="sym" href="#lean-model_conservation"><code>model_conservation</code><small>line 204</small></a><p>Directional derivative of entropy along the line from prediction to truth equals cross entropy minus entropy. The identity is integrated on the model domain with explicit integrability; the two exterior penalties cancel.</p></td></tr><tr id="paper-2-5" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm5">Definition 2.5</a><strong>Successful learning process</strong><small>Revised TeX line 310 · arXiv v2 line 306</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-LearningProcess"><code>LearningProcess</code><small>line 152</small></a> <a class="sym" href="#lean-LearningProcess-successful"><code>LearningProcess.successful</code><small>line 159</small></a><a href="#lean-setup-SingleLearningProcess" class="sym"><code>SingleLearningProcess</code><small>SingleModelLaw.lean · line 27</small></a> <a href="#lean-setup-SingleLearningProcess-successful" class="sym"><code>SingleLearningProcess.successful</code><small>SingleModelLaw.lean · line 33</small></a> <p>The infinite sequence, increasing domains, strict decrease of extended cross entropy, and convergence criterion are represented by SingleLearningProcess. The loss may be infinite initially; it is finite on the subsequent tail.</p></td></tr><tr id="paper-2-7" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm7">Proposition 2.7</a><strong>Quantitative entropy bound</strong><small>Revised TeX line 331 · arXiv v2 line 327</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropy_le_qary"><code>entropy_le_qary</code><small>line 102</small></a> <a class="sym" href="#lean-tailMass"><code>tailMass</code><small>line 281</small></a> <a class="sym" href="#lean-omegaBound"><code>omegaBound</code><small>line 284</small></a> <a class="sym" href="#lean-omegaBound_concave"><code>omegaBound_concave</code><small>line 339</small></a> <a class="sym" href="#lean-entropy_le_omega"><code>entropy_le_omega</code><small>line 392</small></a> <a class="sym" href="#lean-quantitative_model_bound"><code>quantitative_model_bound</code><small>line 459</small></a><a href="#lean-omegaBound_eq_supplement" class="sym"><code>omegaBound_eq_supplement</code><small>LearningDynamicsVerification.lean · line 10</small></a> <a href="#lean-omegaBound_small_loss" class="sym"><code>omegaBound_small_loss</code><small>LearningDynamicsVerification.lean · line 24</small></a> <a href="#lean-omega_small_loss" class="sym"><code>omega_small_loss</code><small>LearningDynamicsSupplement.lean · line 738</small></a> <p>Checks the fixed-coordinate q-ary bound, the exact finite-loss integral inequality, and the sharp right-hand asymptotic ωₜ(s) − s log(1/s) = Oₜ(s). The bridge lemma identifies the two modules’ entropy envelopes.</p></td></tr><tr id="paper-2-8" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm8">Theorem 2.8</a><strong>Vanishing entropy and decreasing subsequence</strong><small>Revised TeX line 393 · arXiv v2 line 389</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropy_vanishes_from_quantitative_bound"><code>entropy_vanishes_from_quantitative_bound</code><small>line 420</small></a> <a class="sym" href="#lean-vanishing_for_finite_envelopes"><code>vanishing_for_finite_envelopes</code><small>line 1233</small></a> <a class="sym" href="#lean-model_law_of_learning"><code>model_law_of_learning</code><small>line 1252</small></a> <a class="sym" href="#lean-nonnegative_null_subsequence"><code>nonnegative_null_subsequence</code><small>line 1195</small></a><a href="#lean-setup-single_model_law_exact" class="sym"><code>single_model_law_exact</code><small>SingleModelLaw.lean · line 126</small></a> <p>Lean derives convergence for the actual model sequence from the quantitative entropy bounds. Target sizes may vary between 2 and the common label count. The chosen subprocess preserves increasing domains and decreasing cross entropy, with entropy either strictly decreasing to zero or identically zero. An infinite initial loss is allowed.</p></td></tr><tr id="paper-2-9" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S2.Thmthm9">Proposition 2.9</a><strong>Calibration and correctness</strong><small>Revised TeX line 427 · arXiv v2 line 422</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-CalibratedMoments"><code>CalibratedMoments</code><small>line 1067</small></a> <a class="sym" href="#lean-calibration_accuracy_identity"><code>calibration_accuracy_identity</code><small>line 1079</small></a> <a class="sym" href="#lean-calibrated_core_accuracy"><code>calibrated_core_accuracy</code><small>line 1111</small></a> <a class="sym" href="#lean-probability_ge_confidenceRate"><code>probability_ge_confidenceRate</code><small>line 500</small></a><a href="#lean-setup-CalibratedMoments-restrict_prediction" class="sym"><code>CalibratedMoments.restrict_prediction</code><small>SelectedCalibration.lean · line 37</small></a> <a href="#lean-setup-calibrated_prediction_core" class="sym"><code>calibrated_prediction_core</code><small>SelectedCalibration.lean · line 71</small></a> <p>Lean verifies calibration after restriction to a prediction-determined set and normalization. The accuracy identity, Jensen bound, and entropy-core specialization then follow. The revised manuscript keeps the proposition’s original statement and makes the restriction argument explicit.</p></td></tr></tbody></table></section><section class="part" id="sec-3"><div class="sectionhead"><h2>§3 · Ensemble laws and reliable cores</h2></div><table><thead><tr><th>Paper statement</th><th>Status</th><th>Lean and scope</th></tr></thead><tbody><tr id="paper-3-1" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm1">Definition 3.1</a><strong>Ensemble and knowledge domain</strong><small>Revised TeX line 475 · arXiv v2 line 466</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-Ensemble"><code>Ensemble</code><small>line 775</small></a> <a class="sym" href="#lean-Ensemble-knowledgeDomain"><code>Ensemble.knowledgeDomain</code><small>line 783</small></a> <a class="sym" href="#lean-Ensemble-active"><code>Ensemble.active</code><small>line 786</small></a> <a class="sym" href="#lean-Ensemble-activeModels"><code>Ensemble.activeModels</code><small>line 793</small></a> <a class="sym" href="#lean-Ensemble-active_card_le"><code>Ensemble.active_card_le</code><small>line 796</small></a><p>The knowledge domain is exactly the union of the constituent domains. Lean stores the induced prediction f∘Φ rather than Φ and f separately, and records native entropy and loss as separate fields. The induced prediction is the representation used for the ensemble results. The union and the active set are unchanged.</p></td></tr><tr id="paper-3-2" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm2">Definition 3.2</a><strong>Jensen–Shannon and relative JS</strong><small>Revised TeX line 482 · arXiv v2 line 470</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-average"><code>average</code><small>line 217</small></a> <a class="sym" href="#lean-js"><code>js</code><small>line 227</small></a> <a class="sym" href="#lean-js_nonneg"><code>js_nonneg</code><small>line 257</small></a> <a class="sym" href="#lean-rjsTruth"><code>rjsTruth</code><small>line 230</small></a> <a class="sym" href="#lean-Ensemble-localJS"><code>Ensemble.localJS</code><small>line 811</small></a><a href="#lean-rjs" class="sym"><code>rjs</code><small>LearningDynamicsSupplement.lean · line 654</small></a> <a href="#lean-rjsExtended" class="sym"><code>rjsExtended</code><small>LearningDynamicsSupplement.lean · line 659</small></a> <a href="#lean-rjs_nonneg" class="sym"><code>rjs_nonneg</code><small>LearningDynamicsSupplement.lean · line 694</small></a> <p>The revised definition assumes finite cross-entropies, equivalently positivity of each primary prediction on the support of the reference mean. Lean verifies the finite formula and its nonnegativity under this hypothesis. The optional extended-valued definition in the code is outside the scope of the revised paper.</p></td></tr><tr id="paper-3-6" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm6">Theorem 3.6</a><strong>Vanishing entropy and consensus</strong><small>Revised TeX line 634 · arXiv v2 line 613</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropy_zero_iff_point"><code>entropy_zero_iff_point</code><small>line 717</small></a> <a class="sym" href="#lean-shared_atom_of_zero_pooled_entropy"><code>shared_atom_of_zero_pooled_entropy</code><small>line 742</small></a> <a class="sym" href="#lean-zero_js_and_sum_entropy_shared"><code>zero_js_and_sum_entropy_shared</code><small>line 762</small></a><a class="sym" href="#lean-Ensemble-consensus_at_iff"><code>Ensemble.consensus_at_iff</code><small>line 1459</small></a> <a class="sym" href="#lean-Ensemble-sharedLabel_ae_iff_charts"><code>Ensemble.sharedLabel_ae_iff_charts</code><small>line 1516</small></a> <a class="sym" href="#lean-Ensemble-zero_totals_iff_gluing"><code>Ensemble.zero_totals_iff_gluing</code><small>line 1534</small></a> <a class="sym" href="#lean-entropy_zeroExtend_eq_zero_iff"><code>entropy_zeroExtend_eq_zero_iff</code><small>line 1748</small></a> <p>Zero total JS and summed native entropy are equivalent to coverage up to a null set and a single deterministic label function shared almost everywhere on every chart. Entropy zero is preserved by zero extension, including singleton heads.</p></td></tr><tr id="paper-3-7" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm7">Definition 3.7</a><strong>Entropy core</strong><small>Revised TeX line 664 · arXiv v2 line 647</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropyCore"><code>entropyCore</code><small>line 665</small></a> <a class="sym" href="#lean-Ensemble-localMeanEntropy"><code>Ensemble.localMeanEntropy</code><small>line 815</small></a> <a class="sym" href="#lean-Ensemble-localSumEntropy"><code>Ensemble.localSumEntropy</code><small>line 819</small></a> <a class="sym" href="#lean-Ensemble-core"><code>Ensemble.core</code><small>line 831</small></a> <a class="sym" href="#lean-Ensemble-core_covered"><code>Ensemble.core_covered</code><small>line 835</small></a><p>The core imposes the strict threshold on the maximum of pooled entropy and summed model entropy. Uncovered points are excluded for thresholds below 1.</p></td></tr><tr id="paper-3-8" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm8">Proposition 3.8</a><strong>Unique common label on the core</strong><small>Revised TeX line 670 · arXiv v2 line 653</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-common_core_same_unique_label"><code>common_core_same_unique_label</code><small>line 1013</small></a> <a class="sym" href="#lean-probability_ge_confidenceRate"><code>probability_ge_confidenceRate</code><small>line 500</small></a><a class="sym" href="#lean-paperCoreUpper"><code>paperCoreUpper</code><small>line 1314</small></a> <a class="sym" href="#lean-paperCoreThreshold"><code>paperCoreThreshold</code><small>line 1317</small></a> <a class="sym" href="#lean-paper_core_same_unique_label"><code>paper_core_same_unique_label</code><small>line 1363</small></a> <a class="sym" href="#lean-Ensemble-core_common_unique_label"><code>Ensemble.core_common_unique_label</code><small>line 1772</small></a> <a class="sym" href="#lean-entropy_zeroExtend_le_native"><code>entropy_zeroExtend_le_native</code><small>line 1730</small></a> <p>Checks agreement and uniqueness of the maximizing label on the restricted-domain ensemble core at the paper’s cutoff, not just an alternative threshold. It uses the verified comparison between native and common-label entropy.</p></td></tr><tr id="paper-3-9" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm9">Proposition 3.9</a><strong>Conservation law for Jensen–Shannon</strong><small>Revised TeX line 710 · arXiv v2 line 699</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-jsAlong"><code>jsAlong</code><small>line 233</small></a> <a class="sym" href="#lean-js_conservation_derivative"><code>js_conservation_derivative</code><small>line 238</small></a> <a class="sym" href="#lean-ensemble_conservation_integral"><code>ensemble_conservation_integral</code><small>line 1182</small></a><p>Formalizes the directional JS derivative and its integrated identity with a varying number of active models. The derivative allows zero-extended coordinates provided every truth-support coordinate is positive.</p></td></tr><tr id="paper-3-10" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm10">Definition 3.10</a><strong>Ensemble learning process</strong><small>Revised TeX line 763 · arXiv v2 line 751</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-EnsembleLearningProcess"><code>EnsembleLearningProcess</code><small>line 849</small></a> <a class="sym" href="#lean-Ensemble-localSumLoss"><code>Ensemble.localSumLoss</code><small>line 825</small></a> <a class="sym" href="#lean-EnsembleLearningProcess-successful"><code>EnsembleLearningProcess.successful</code><small>line 856</small></a><a href="#lean-native-ensemble-Ensemble-crossEntropy" class="sym"><code>Ensemble.crossEntropy</code><small>EnsembleProcess.lean · line 11</small></a> <a href="#lean-native-ensemble-NativeEnsembleLearningProcess" class="sym"><code>NativeEnsembleLearningProcess</code><small>EnsembleProcess.lean · line 28</small></a> <a href="#lean-native-ensemble-successful" class="sym"><code>successful</code><small>EnsembleProcess.lean · line 41</small></a> <a href="#lean-native-ensemble-created" class="sym"><code>created</code><small>EnsembleProcess.lean · line 46</small></a> <a href="#lean-native-ensemble-annihilated" class="sym"><code>annihilated</code><small>EnsembleProcess.lean · line 52</small></a> <p>The paper and Lean both use an infinite sequence of ensembles. Lean now requires the integrated sum of native cross-entropies itself to decrease, not an independently supplied loss sequence. Constituent injections, nested knowledge domains, creation, deactivation, and convergence of the loss are explicitly represented.</p></td></tr><tr id="paper-3-12" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm12">Theorem 3.12</a><strong>Vanishing ensemble entropy and JS</strong><small>Revised TeX line 790 · arXiv v2 line 776</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-sumEntropy_le_omega_sumLoss"><code>sumEntropy_le_omega_sumLoss</code><small>line 920</small></a> <a class="sym" href="#lean-pooledEntropy_le_omega_sumLoss"><code>pooledEntropy_le_omega_sumLoss</code><small>line 933</small></a> <a class="sym" href="#lean-ensemble_vanishes_from_envelopes"><code>ensemble_vanishes_from_envelopes</code><small>line 978</small></a><a href="#lean-Batch-zero_uncertainty_imp_zero_js" class="sym"><code>Batch.zero_uncertainty_imp_zero_js</code><small>LearningDynamicsSupplement.lean · line 360</small></a> <a href="#lean-synchronized_subsequence" class="sym"><code>synchronized_subsequence</code><small>LearningDynamicsSupplement.lean · line 29</small></a> <a href="#lean-mixed_label_law" class="sym"><code>mixed_label_law</code><small>LearningDynamicsSupplement.lean · line 525</small></a> <a href="#lean-learning_subprocess" class="sym"><code>learning_subprocess</code><small>LearningDynamicsSupplement.lean · line 901</small></a> <p>Checks both asymptotic limits for varying active domains and native label sets, including singleton heads, and extracts one nonincreasing subsequence for both diagnostics. Strictly decreasing training loss and expanding coverage are inherited. The formalization uses a finite measure, measurable quantities, and the pointwise active-head bound implied by the manuscript’s uniform bound. The chart maps are represented by their predictions; the inter-stage injections are not used.</p></td></tr><tr id="paper-3-14" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm14">Theorem 3.14</a><strong>Expansion of the entropy core</strong><small>Revised TeX line 850 · arXiv v2 line 823</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-entropyCore_markov"><code>entropyCore_markov</code><small>line 676</small></a> <a class="sym" href="#lean-entropyCore_loss_markov"><code>entropyCore_loss_markov</code><small>line 691</small></a> <a class="sym" href="#lean-quantitative_core_local"><code>quantitative_core_local</code><small>line 964</small></a><a class="sym" href="#lean-Ensemble-mean_le_localJS_add_native"><code>Ensemble.mean_le_localJS_add_native</code><small>line 1830</small></a> <a class="sym" href="#lean-mixed_inverse_cutoff_exists"><code>mixed_inverse_cutoff_exists</code><small>line 1595</small></a> <a class="sym" href="#lean-common_logLoss_le_native"><code>common_logLoss_le_native</code><small>line 1623</small></a> <a class="sym" href="#lean-mixed_core_cutoff"><code>mixed_core_cutoff</code><small>line 1648</small></a> <a class="sym" href="#lean-ensemble_core_mass_from_cutoff"><code>ensemble_core_mass_from_cutoff</code><small>line 1817</small></a> <a href="#lean-core_first_bound" class="sym"><code>core_first_bound</code><small>LearningDynamicsSupplement.lean · line 603</small></a> <a href="#lean-core_loss_bound" class="sym"><code>core_loss_bound</code><small>LearningDynamicsSupplement.lean · line 617</small></a> <a href="#lean-core_expansion" class="sym"><code>core_expansion</code><small>LearningDynamicsSupplement.lean · line 923</small></a> <a href="#lean-complete-exactCoreCutoff" class="sym"><code>exactCoreCutoff</code><small>ExactCore.lean · line 25</small></a> <a href="#lean-complete-envelopeInverse_spec" class="sym"><code>envelopeInverse_spec</code><small>ExactCore.lean · line 14</small></a> <a href="#lean-complete-core_exact_min_bound" class="sym"><code>core_exact_min_bound</code><small>ExactCore.lean · line 246</small></a> <a href="#lean-complete-core_exact_expansion" class="sym"><code>core_exact_expansion</code><small>ExactCore.lean · line 260</small></a> <p>Lean proves equation (7) with the exact minimum of inverse envelopes and verifies the convergence conclusion. Native target sizes can vary and the pooled entropy uses the common label count. The proof in Lean uses the weaker pointwise overlap cap, implied by the paper’s bound on the total number of active models.</p></td></tr><tr id="paper-3-16" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm16">Proposition 3.16</a><strong>Calibration and correctness of an ensemble</strong><small>Revised TeX line 919 · arXiv v2 line 932</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-majority_correct_lower"><code>majority_correct_lower</code><small>line 597</small></a> <a class="sym" href="#lean-collision_ge_confidence"><code>collision_ge_confidence</code><small>line 612</small></a> <a class="sym" href="#lean-calibration_collision_identity"><code>calibration_collision_identity</code><small>line 1098</small></a> <a class="sym" href="#lean-ensemble_jensen_accuracy"><code>ensemble_jensen_accuracy</code><small>line 1133</small></a> <a class="sym" href="#lean-calibrated_ensemble_linear_bound"><code>calibrated_ensemble_linear_bound</code><small>line 655</small></a><a href="#lean-aligned-calibrated_ensemble_accuracy_exact" class="sym"><code>calibrated_ensemble_accuracy_exact</code><small>EnsembleCalibration.lean · line 16</small></a> <a href="#lean-aligned-calibrated_ensemble_accuracy_tendsto_one" class="sym"><code>calibrated_ensemble_accuracy_tendsto_one</code><small>EnsembleCalibration.lean · line 84</small></a> <p>Lean proves both inequalities in (8) directly from calibration of each constituent under the normalized measure, with accuracy expressed as the measure of the correct-prediction set. The convergence-to-one corollary is also checked. Common versus native entropy under zero extension is established separately.</p></td></tr><tr id="paper-3-18" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm18">Definition 3.18</a><strong>Empirical coverage and accuracy</strong><small>Revised TeX line 1005 · arXiv v2 line 1015</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-jsCore"><code>jsCore</code><small>line 539</small></a> <a class="sym" href="#lean-coverage"><code>coverage</code><small>line 541</small></a> <a class="sym" href="#lean-empiricalMass"><code>empiricalMass</code><small>line 543</small></a> <a class="sym" href="#lean-coreAccuracy"><code>coreAccuracy</code><small>line 546</small></a> <a class="sym" href="#lean-maskedScore_event"><code>maskedScore_event</code><small>line 1056</small></a><a href="#lean-aligned-ValidationCore" class="sym"><code>ValidationCore</code><small>EmpiricalCore.lean · line 13</small></a> <a href="#lean-aligned-populationAccuracy" class="sym"><code>populationAccuracy</code><small>EmpiricalCore.lean · line 49</small></a> <a href="#lean-aligned-empiricalAccuracy" class="sym"><code>empiricalAccuracy</code><small>EmpiricalCore.lean · line 55</small></a> <a href="#lean-aligned-empiricalAccuracy_total" class="sym"><code>empiricalAccuracy_total</code><small>EmpiricalCore.lean · line 81</small></a> <p>The checked definitions use a fixed measurable JS score, a deterministic prediction and truth, and explicit population and empirical counts. Lean proves that the extension assigning one at zero coverage is precisely the total ratio used by Proposition 3.19, matching the revised manuscript’s convention.</p></td></tr><tr id="paper-3-19" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S3.Thmthm19">Proposition 3.19</a><strong>Uniform validation of a JS core</strong><small>Revised TeX line 1046 · arXiv v2 line 1055</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-empirical_lower_bound"><code>empirical_lower_bound</code><small>line 549</small></a> <a class="sym" href="#lean-empirical_uniform_error"><code>empirical_uniform_error</code><small>line 562</small></a> <a class="sym" href="#lean-empirical_bounds_simultaneously"><code>empirical_bounds_simultaneously</code><small>line 586</small></a> <a class="sym" href="#lean-two_error_events"><code>two_error_events</code><small>line 1043</small></a><a href="#lean-conditional_ratio_error" class="sym"><code>conditional_ratio_error</code><small>LearningDynamicsSupplement.lean · line 858</small></a> <a href="#lean-conditional_almost_sure_rate" class="sym"><code>conditional_almost_sure_rate</code><small>LearningDynamicsSupplement.lean · line 881</small></a> <a href="#lean-dkw-dkw_massart" class="sym"><code>dkw_massart</code><small>SharpDKW.lean · line 54</small></a> <a href="#lean-dkw-joint_score_dkw" class="sym"><code>joint_score_dkw</code><small>SharpDKW.lean · line 113</small></a> <a href="#lean-dkw-sharp_uniform_count_crossing" class="sym"><code>sharp_uniform_count_crossing</code><small>SharpUniform.lean · line 9</small></a> <a href="#lean-dkw-uniform_reverse_count_martingale" class="sym"><code>uniform_reverse_count_martingale</code><small>ReverseMartingale.lean · line 51</small></a> <a href="#lean-dkw-common_tilt_quadratic" class="sym"><code>common_tilt_quadratic</code><small>SharpHandoff.lean · line 12</small></a> <a href="#lean-dkw-maskedScore_sublevel" class="sym"><code>maskedScore_sublevel</code><small>LearningDynamicsDKW.lean · line 171</small></a> <a href="#lean-complete-finite_sample_reliability" class="sym"><code>finite_sample_reliability</code><small>Prop319.lean · line 153</small></a> <a href="#lean-complete-almost_sure_uniform_rate" class="sym"><code>almost_sure_uniform_rate</code><small>Prop319.lean · line 235</small></a> <a href="#lean-complete-empirical_error_count" class="sym"><code>empirical_error_count</code><small>Prop319.lean · line 51</small></a> <p>Lean proves (9) and (10) on a single measurable event of failure probability at most δ, then proves the almost-sure uniform O(√(log N/N)) rate for prefixes of an i.i.d. stream. The supremum is taken over admissible thresholds, with zero included to give a value when no thresholds qualify.</p><ul><li><strong>Checked: sharp DKW–Massart.</strong> For any i.i.d. real sample, including distributions with atoms, the two-sided failure probability is at most 2 exp(−2nε²).</li><li><strong>Checked: joint confidence event.</strong> Applying DKW to the ordinary and masked scores on the same sample gives failure probability at most δ at radius √(log(4/δ)/(2n)). No independence between the two score sequences is assumed.</li><li><strong>Checked: ratio bounds.</strong> Equations (9) and (10) are verified on the joint concentration event in the main release.</li><li><strong>Checked: almost-sure uniform rate.</strong> Uses δₙ = 1/n², summability and Borel–Cantelli. For each fixed κ &gt; 0, the eventual error bound has coefficient 4/κ multiplying √(log n/n).</li></ul></td></tr></tbody></table></section><section class="part" id="sec-4"><div class="sectionhead"><h2>§4 · Lifelong learning</h2></div><table><thead><tr><th>Paper statement</th><th>Status</th><th>Lean and scope</th></tr></thead><tbody><tr id="paper-4-1" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S4.Thmthm1">Definition 4.1</a><strong>Lifelong learning</strong><small>Revised TeX line 1176 · arXiv v2 line 1185</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-EnvironmentFamily"><code>EnvironmentFamily</code><small>line 859</small></a> <a class="sym" href="#lean-Learner"><code>Learner</code><small>line 863</small></a> <a class="sym" href="#lean-LifelongPath"><code>LifelongPath</code><small>line 871</small></a><a href="#lean-aligned-LifelongLearningProcess" class="sym"><code>LifelongLearningProcess</code><small>LifelongFormal.lean · line 40</small></a> <a href="#lean-aligned-EnvironmentSampling" class="sym"><code>EnvironmentSampling</code><small>LifelongFormal.lean · line 12</small></a> <a href="#lean-aligned-EnvironmentSampling-map_sample_of_fixed_env" class="sym"><code>EnvironmentSampling.map_sample_of_fixed_env</code><small>LifelongFormal.lean · line 26</small></a> <p>Lean formalizes the state recurrence and both next-environment retention conditions with positive tolerance. Environment-dependent sampling is linked to the realized paths by the conditional-law identity given the current environment. For a deterministic environment this reduces to the stated marginal law. No independence across stages is imposed.</p></td></tr><tr id="paper-4-2" data-status="Checked"><th scope="row"><a class="ref" href="https://arxiv.org/html/2602.05026v2#S4.Thmthm2">Definition 4.2</a><strong>Lifelong ensemble learning</strong><small>Revised TeX line 1199 · arXiv v2 line 1202</small></th><td><span class="badge checked">Checked</span></td><td><a class="sym" href="#lean-LifelongEnsemblePath"><code>LifelongEnsemblePath</code><small>line 884</small></a><a href="#lean-aligned-LifelongEnsembleLearningProcess" class="sym"><code>LifelongEnsembleLearningProcess</code><small>LifelongFormal.lean · line 53</small></a> <p>Lean formalizes the finite learner families, injections and retained learner updates, aggregation for performance, and memory on the action vector. The path samples obey the same environment-dependent law as in Definition 4.1. This specifies the definitions; it does not assert that a process satisfying the retention conditions always exists.</p></td></tr></tbody></table></section><section id="source"><h2>Lean declaration excerpts</h2><p>Long proofs are clipped; see the accompanying source for the complete declarations.</p><article class="decl" id="lean-Law"><h3><code>Law</code></h3><p class="muted">LearningDynamics.lean · line 20</p><pre><code>0020  structure Law (n : ℕ) where
+0021    prob : Fin n → ℝ
+0022    nonneg : ∀ i, 0 ≤ prob i
+0023    total : ∑ i, prob i = 1</code></pre><small>Back to <a href="#paper-2-1">Definition 2.1</a></small></article><article class="decl" id="lean-Model"><h3><code>Model</code></h3><p class="muted">LearningDynamics.lean · line 132</p><pre><code>0132  structure Model (X Y : Type*) [TopologicalSpace X] [MeasurableSpace X]
+0133      (truth : X → Y) where
+0134    domain : Set X
+0135    measurable_domain : MeasurableSet domain
+0136    width : ℕ
+0137    labels : Fin width ↪ Y
+0138    reprDim : ℕ
+0139    coordinates : domain → (Fin reprDim → ℝ)
+0140    continuous_coordinates : Continuous coordinates
+0141    measurable_coordinates : Measurable coordinates
+0142    decision : (Fin reprDim → ℝ) → Law width
+0143    continuous_decision : ContinuousOn (fun z =&gt; (decision z).prob) (Set.range coordinates)
+0144    truth_in_target : ∀ x : domain, truth x.val ∈ Set.range labels</code></pre><small>Back to <a href="#paper-2-1">Definition 2.1</a></small></article><article class="decl" id="lean-entropy"><h3><code>entropy</code></h3><p class="muted">LearningDynamics.lean · line 43</p><pre><code>0043  def entropy {n : ℕ} (p : Law n) : ℝ := entropyRaw p.prob / Real.log n</code></pre><small>Back to <a href="#paper-2-2">Definition 2.2</a></small></article><article class="decl" id="lean-totalEntropy"><h3><code>totalEntropy</code></h3><p class="muted">LearningDynamics.lean · line 146</p><pre><code>0146  def totalEntropy {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0147      (S : Set X) (h : X → ℝ) : ℝ :=
+0148    (∫ x in S, h x ∂μ) + μ.real Sᶜ</code></pre><small>Back to <a href="#paper-2-2">Definition 2.2</a></small></article><article class="decl" id="lean-withUncovered"><h3><code>withUncovered</code></h3><p class="muted">LearningDynamics.lean · line 129</p><pre><code>0129  def withUncovered {X : Type*} (S : Set X) (f : X → ℝ) (x : X) : ℝ :=
+0130    if x ∈ S then f x else 1</code></pre><small>Back to <a href="#paper-2-2">Definition 2.2</a> · <a href="#paper-2-3">Definition 2.3</a></small></article><article class="decl" id="lean-crossEntropy"><h3><code>crossEntropy</code></h3><p class="muted">LearningDynamics.lean · line 45</p><pre><code>0045  def crossEntropy {n : ℕ} (truth p : Law n) : ℝ :=
+0046    -(∑ i, truth.prob i * Real.log (p.prob i)) / Real.log n</code></pre><small>Back to <a href="#paper-2-3">Definition 2.3</a></small></article><article class="decl" id="lean-logLoss"><h3><code>logLoss</code></h3><p class="muted">LearningDynamics.lean · line 48</p><pre><code>0048  def logLoss {n : ℕ} (p : Law n) (t : Fin n) : ℝ :=
+0049    -Real.log (p.prob t) / Real.log n</code></pre><small>Back to <a href="#paper-2-3">Definition 2.3</a></small></article><article class="decl" id="lean-extendedLoss"><h3><code>extendedLoss</code></h3><p class="muted">LearningDynamics.lean · line 53</p><pre><code>0053  def extendedLoss {n : ℕ} (p : Law n) (t : Fin n) : ℝ≥0∞ :=
+0054    if p.prob t = 0 then ∞ else ENNReal.ofReal (logLoss p t)</code></pre><small>Back to <a href="#paper-2-3">Definition 2.3</a></small></article><article class="decl" id="lean-crossEntropy_point"><h3><code>crossEntropy_point</code></h3><p class="muted">LearningDynamics.lean · line 56</p><pre><code>0056  @[simp] theorem crossEntropy_point {n : ℕ} (p : Law n) (t : Fin n) :
+0057      crossEntropy (.point t) p = logLoss p t := by
+0058    simp [crossEntropy, logLoss, Law.point, atom, ite_mul]</code></pre><small>Back to <a href="#paper-2-3">Definition 2.3</a></small></article><article class="decl" id="lean-entropy_conservation_derivative"><h3><code>entropy_conservation_derivative</code></h3><p class="muted">LearningDynamics.lean · line 174</p><pre><code>0174  theorem entropy_conservation_derivative {n : ℕ} (p q : Law n)
+0175      (h : ∀ i, 0 &lt; p.prob i ∨ q.prob i = 0) :
+0176      HasDerivAt (movingEntropy p q) (crossEntropy q p - entropy p) 0 := by
+0177    have hc (i : Fin n) :
+0178        HasDerivAt (fun s : ℝ =&gt; Real.negMulLog (p.prob i + s*(q.prob i-p.prob i)))
+0179          ((-Real.log (p.prob i)-1)*(q.prob i-p.prob i)) 0 := by
+0180      by_cases hz : p.prob i = 0
+0181      · have hq : q.prob i = 0 := (h i).resolve_left (by rw [hz]; exact lt_irrefl _)
+0182        simpa [hz,hq] using (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+0183      · have h₀ : p.prob i + (0 : ℝ)*(q.prob i-p.prob i) = p.prob i := by ring
+0184        have hg := Real.hasDerivAt_negMulLog (show p.prob i + (0 : ℝ) * (q.prob i-p.prob i) ≠ 0 by
+0185          simpa using hz)
+0186        simpa only [h₀, Function.comp_def] using hg.comp (0 : ℝ) movingCoordinateDerivative
+0187    have hsum := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =&gt; hc i)
+0188    have hs :
+0189        (∑ i, (-Real.log (p.prob i)-1)*(q.prob i-p.prob i)) =</code></pre><small>Back to <a href="#paper-2-4">Proposition 2.4</a></small></article><article class="decl" id="lean-model_conservation"><h3><code>model_conservation</code></h3><p class="muted">LearningDynamics.lean · line 204</p><pre><code>0204  theorem model_conservation {X : Type*} [MeasurableSpace X] {n : ℕ}
+0205      (μ : Measure X) (S : Set X) (p q : X → Law n)
+0206      (hp : ∀ᵐ x ∂μ.restrict S, ∀ i, 0 &lt; (p x).prob i)
+0207      (he : IntegrableOn (fun x =&gt; entropy (p x)) S μ)
+0208      (hc : IntegrableOn (fun x =&gt; crossEntropy (q x) (p x)) S μ) :
+0209      (∫ x in S, deriv (movingEntropy (p x) (q x)) 0 ∂μ) =
+0210        totalEntropy μ S (fun x =&gt; crossEntropy (q x) (p x)) -
+0211          totalEntropy μ S (fun x =&gt; entropy (p x)) := by
+0212    rw [integral_congr_ae (hp.mono (fun x hx =&gt; (entropy_conservation_derivative (p x) (q x) (fun i =&gt; Or.inl (hx i))).deriv))]
+0213    rw [integral_sub hc he]
+0214    unfold totalEntropy
+0215    ring</code></pre><small>Back to <a href="#paper-2-4">Proposition 2.4</a></small></article><article class="decl" id="lean-LearningProcess"><h3><code>LearningProcess</code></h3><p class="muted">LearningDynamics.lean · line 152</p><pre><code>0152  structure LearningProcess {X : Type*} [MeasurableSpace X] where
+0153    domain : ℕ → Set X
+0154    measurable_domain : ∀ n, MeasurableSet (domain n)
+0155    increasing : Monotone domain
+0156    loss : ℕ → ℝ
+0157    decreasing : StrictAnti loss</code></pre><small>Back to <a href="#paper-2-5">Definition 2.5</a></small></article><article class="decl" id="lean-LearningProcess-successful"><h3><code>LearningProcess.successful</code></h3><p class="muted">LearningDynamics.lean · line 159</p><pre><code>0159  def LearningProcess.successful {X : Type*} [MeasurableSpace X]
+0160      (P : LearningProcess (X := X)) : Prop := Successful P.loss</code></pre><small>Back to <a href="#paper-2-5">Definition 2.5</a></small></article><article class="decl" id="lean-entropy_le_qary"><h3><code>entropy_le_qary</code></h3><p class="muted">LearningDynamics.lean · line 102</p><pre><code>0102  theorem entropy_le_qary {n : ℕ} (hn : 2 ≤ n) (p : Law n) (t : Fin n) :
+0103      entropy p ≤ Real.qaryEntropy n (1-p.prob t) / Real.log n := by
+0104    classical
+0105    let A := (Finset.univ : Finset (Fin n)).erase t
+0106    have hAcard : A.card = n-1 := by simp [A, Finset.card_erase_of_mem]
+0107    have hA : A.Nonempty := Finset.card_pos.mp (by rw [hAcard]; omega)
+0108    have hAn : (A.card : ℝ) = (n : ℝ)-1 := by
+0109      rw [hAcard,Nat.cast_sub (by omega)]
+0110      norm_num
+0111    have hp : ∑ i ∈ A, p.prob i = 1-p.prob t := by
+0112      apply eq_sub_of_add_eq
+0113      rw [Finset.sum_erase_add _ _ (Finset.mem_univ t), p.total]
+0114    have hs := meanNegMulLog A p.prob hA (fun i _ =&gt; p.nonneg i)
+0115    have hscaled := negMulLog_scaled (sub_nonneg.mpr (p.le_one t))
+0116      (show 0 &lt; (A.card : ℝ) by exact_mod_cast hA.card_pos)
+0117    rw [hp,hscaled,hAn] at hs</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-tailMass"><h3><code>tailMass</code></h3><p class="muted">LearningDynamics.lean · line 281</p><pre><code>0281  def tailMass (n : ℕ) (u : ℝ) : ℝ :=
+0282    1 - Real.exp (-Real.log n * min u 1)</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-omegaBound"><h3><code>omegaBound</code></h3><p class="muted">LearningDynamics.lean · line 284</p><pre><code>0284  def omegaBound (n : ℕ) (u : ℝ) : ℝ :=
+0285    Real.qaryEntropy n (tailMass n u) / Real.log n</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-omegaBound_concave"><h3><code>omegaBound_concave</code></h3><p class="muted">LearningDynamics.lean · line 339</p><pre><code>0339  theorem omegaBound_concave {n : ℕ} (hn : 2 ≤ n) :
+0340      ConcaveOn ℝ (Ici 0) (omegaBound n) := by
+0341    let A := (tailMass n) '' Ici (0 : ℝ)
+0342    have hA : A ⊆ Icc 0 (1-1/(n : ℝ)) := by
+0343      rintro _ ⟨u,hu,rfl⟩
+0344      exact tailMass_range hn hu
+0345    have hq : ConcaveOn ℝ A (Real.qaryEntropy n) := by
+0346      -- A concave increasing curve composed with the capped tail transform.
+0347      refine ⟨?_, ?_⟩
+0348      · change Convex ℝ ((tailMass n) '' Ici (0 : ℝ))
+0349        have hc : Continuous (tailMass n) := by unfold tailMass; fun_prop
+0350        exact ((convex_Ici (0 : ℝ)).isPreconnected.image _ hc.continuousOn).convex
+0351      · exact fun x hx y hy a b ha hb hab =&gt;
+0352          (Real.strictConcaveOn_qaryEntropy (q := n)).concaveOn.2
+0353            (⟨(hA hx).1,(hA hx).2.trans (sub_le_self _ (by positivity))⟩ : x ∈ Icc 0 1)
+0354            (⟨(hA hy).1,(hA hy).2.trans (sub_le_self _ (by positivity))⟩ : y ∈ Icc 0 1) ha hb hab</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-entropy_le_omega"><h3><code>entropy_le_omega</code></h3><p class="muted">LearningDynamics.lean · line 392</p><pre><code>0392  theorem entropy_le_omega {n : ℕ} (hn : 2 ≤ n) (p : Law n) (t : Fin n)
+0393      (hp : 0 &lt; p.prob t) : entropy p ≤ omegaBound n (logLoss p t) := by
+0394    by_cases h : logLoss p t ≤ 1
+0395    · have hd : -Real.log (n : ℝ)*logLoss p t = Real.log (p.prob t) := by
+0396        unfold logLoss
+0397        field_simp [(log_card_pos hn).ne']
+0398      simpa [omegaBound,tailMass,min_eq_left h, hd, Real.exp_log hp] using entropy_le_qary hn p t
+0399    · have he : tailMass n (logLoss p t) = tailMass n 1 := by
+0400        unfold tailMass
+0401        rw [min_eq_right (le_of_not_ge h), min_self]
+0402      change entropy p ≤ Real.qaryEntropy n (tailMass n (logLoss p t)) / Real.log n
+0403      rw [he]
+0404      change entropy p ≤ omegaBound n 1
+0405      rw [omegaBound_one hn]
+0406      exact entropy_le_one hn p</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-quantitative_model_bound"><h3><code>quantitative_model_bound</code></h3><p class="muted">LearningDynamics.lean · line 459</p><pre><code>0459  theorem quantitative_model_bound {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0460      [IsFiniteMeasure μ] [NeZero μ] {n : ℕ} (hn : 2 ≤ n)
+0461      (S : Set X) (p : X → Law n) (truth : X → Fin n)
+0462      (hpos : ∀ x ∈ S, 0 &lt; (p x).prob (truth x))
+0463      (he : Integrable (withUncovered S (fun x =&gt; logLoss (p x) (truth x))) μ)
+0464      (hh : Integrable (withUncovered S (fun x =&gt; entropy (p x))) μ)
+0465      (hom : Integrable (omegaBound n ∘ withUncovered S (fun x =&gt; logLoss (p x) (truth x))) μ) :
+0466      (∫ x, withUncovered S (fun x =&gt; entropy (p x)) x ∂μ) ≤
+0467        μ.real Set.univ * omegaBound n
+0468          ((∫ x, withUncovered S (fun x =&gt; logLoss (p x) (truth x)) x ∂μ)/μ.real Set.univ) := by
+0469    apply quantitative_bound_measure μ hn _ _ he hh hom
+0470    · exact Filter.Eventually.of_forall (fun x =&gt; by
+0471        unfold withUncovered
+0472        split &lt;;&gt; first | exact logLoss_nonneg hn (p x) (truth x) | norm_num)
+0473    · exact Filter.Eventually.of_forall (fun x =&gt; by
+0474        by_cases hx : x ∈ S</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article class="decl" id="lean-entropy_vanishes_from_quantitative_bound"><h3><code>entropy_vanishes_from_quantitative_bound</code></h3><p class="muted">LearningDynamics.lean · line 420</p><pre><code>0420  theorem entropy_vanishes_from_quantitative_bound {n : ℕ} {E H : ℕ → ℝ}
+0421      (hE : Tendsto E atTop (𝓝 0)) (hH : ∀ k, 0 ≤ H k ∧ H k ≤ omegaBound n (E k)) :
+0422      Tendsto H atTop (𝓝 0) := by
+0423    have h := (omegaBound_continuous n).continuousAt.tendsto.comp hE
+0424    rw [omegaBound_zero] at h
+0425    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
+0426      (fun k =&gt; (hH k).1) (fun k =&gt; (hH k).2)</code></pre><small>Back to <a href="#paper-2-8">Theorem 2.8</a></small></article><article class="decl" id="lean-vanishing_for_finite_envelopes"><h3><code>vanishing_for_finite_envelopes</code></h3><p class="muted">LearningDynamics.lean · line 1233</p><pre><code>1233  theorem vanishing_for_finite_envelopes {I : Type*} [Finite I] (g : I → ℝ → ℝ)
+1234      (hg : ∀ i, Tendsto (g i) (𝓝 0) (𝓝 0))
+1235      (E H : ℕ → ℝ) (hE : Tendsto E atTop (𝓝 0)) (hn : ∀ k, 0 ≤ H k)
+1236      (hu : ∀ k, ∃ i, H k ≤ g i (E k)) :
+1237      Tendsto H atTop (𝓝 0) := by
+1238    rw [tendsto_order]
+1239    constructor
+1240    · intro a ha
+1241      exact Filter.Eventually.of_forall fun k =&gt; ha.trans_le (hn k)
+1242    · intro b hb
+1243      have hi (i : I) : ∀ᶠ k in atTop, g i (E k) &lt; b :=
+1244        (tendsto_order.mp ((hg i).comp hE)).2 _ hb
+1245      have hv : ∀ᶠ k in atTop, ∀ i, g i (E k) &lt; b := Filter.eventually_all.mpr hi
+1246      filter_upwards [hv] with k hk
+1247      obtain ⟨i, hi'⟩ := hu k
+1248      exact hi'.trans_lt (hk i)</code></pre><small>Back to <a href="#paper-2-8">Theorem 2.8</a></small></article><article class="decl" id="lean-model_law_of_learning"><h3><code>model_law_of_learning</code></h3><p class="muted">LearningDynamics.lean · line 1252</p><pre><code>1252  theorem model_law_of_learning {I : Type*} [Finite I] (g : I → ℝ → ℝ)
+1253      (hg : ∀ i, Tendsto (g i) (𝓝 0) (𝓝 0))
+1254      (E H : ℕ → ℝ) (hE : Tendsto E atTop (𝓝 0)) (hn : ∀ k, 0 ≤ H k)
+1255      (hu : ∀ k, ∃ i, H k ≤ g i (E k)) :
+1256      Tendsto H atTop (𝓝 0) ∧
+1257        ∃ z : ℕ → ℕ, StrictMono z ∧ Antitone (H ∘ z) ∧ Tendsto (H ∘ z) atTop (𝓝 0) :=
+1258    let hc := vanishing_for_finite_envelopes g hg E H hE hn hu
+1259    ⟨hc,nonnegative_null_subsequence H hn hc⟩</code></pre><small>Back to <a href="#paper-2-8">Theorem 2.8</a></small></article><article class="decl" id="lean-nonnegative_null_subsequence"><h3><code>nonnegative_null_subsequence</code></h3><p class="muted">LearningDynamics.lean · line 1195</p><pre><code>1195  theorem nonnegative_null_subsequence (s : ℕ → ℝ) (h₀ : ∀ k, 0 ≤ s k)
+1196      (hlim : Tendsto s atTop (𝓝 0)) :
+1197      ∃ z : ℕ → ℕ, StrictMono z ∧ Antitone (s ∘ z) ∧ Tendsto (s ∘ z) atTop (𝓝 0) := by
+1198    by_cases hz : ∀ k, ∃ j &gt; k, s j = 0
+1199    · let z : ℕ → ℕ := Nat.rec ((hz 0).choose) (fun _ k =&gt; (hz k).choose)
+1200      have hm : StrictMono z := strictMono_nat_of_lt_succ (fun k =&gt; (hz (z k)).choose_spec.1)
+1201      have hv : ∀ k, s (z k) = 0 := by
+1202        intro k
+1203        cases k with
+1204        | zero =&gt; exact (hz 0).choose_spec.2
+1205        | succ k =&gt; exact (hz (z k)).choose_spec.2
+1206      refine ⟨z,hm,?_,hlim.comp hm.tendsto_atTop⟩
+1207      intro a b _
+1208      simp [Function.comp_apply,hv]
+1209    · push_neg at hz
+1210      obtain ⟨k,hk⟩ := hz</code></pre><small>Back to <a href="#paper-2-8">Theorem 2.8</a></small></article><article class="decl" id="lean-CalibratedMoments"><h3><code>CalibratedMoments</code></h3><p class="muted">LearningDynamics.lean · line 1067</p><pre><code>1067  def CalibratedMoments {X : Type*} [MeasurableSpace X] {n : ℕ}
+1068      (μ : Measure X) (p : X → Law n) (truth : X → Fin n) : Prop :=
+1069    ∀ (a : Fin n) (g : Law n → ℝ),
+1070      Measurable (fun x =&gt; g (p x)) → (∀ q, |g q| ≤ 1) →
+1071      (∫ x, g (p x)*atom (truth x) a ∂μ) = ∫ x, g (p x)*(p x).prob a ∂μ</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a></small></article><article class="decl" id="lean-calibration_accuracy_identity"><h3><code>calibration_accuracy_identity</code></h3><p class="muted">LearningDynamics.lean · line 1079</p><pre><code>1079  theorem calibration_accuracy_identity {X : Type*} [MeasurableSpace X] {n : ℕ}
+1080      (μ : Measure X) (p : X → Law n) (truth : X → Fin n) (pick : Law n → Fin n)
+1081      (hcal : CalibratedMoments μ p truth)
+1082      (hpick : ∀ a, Measurable (fun x =&gt; atom (pick (p x)) a))
+1083      (hT : ∀ a, Integrable (fun x =&gt; atom (pick (p x)) a * atom (truth x) a) μ)
+1084      (hP : ∀ a, Integrable (fun x =&gt; atom (pick (p x)) a * (p x).prob a) μ) :
+1085      (∫ x, correct (pick (p x)) (truth x) ∂μ) = ∫ x, (p x).prob (pick (p x)) ∂μ := by
+1086    simp_rw [correct_eq_sum]
+1087    have hv (x : X) : (p x).prob (pick (p x)) = ∑ i, atom (pick (p x)) i * (p x).prob i := by
+1088      simp [atom,ite_mul]
+1089    simp_rw [hv]
+1090    rw [integral_finset_sum _ (fun i _ =&gt; hT i),integral_finset_sum _ (fun i _ =&gt; hP i)]
+1091    apply Finset.sum_congr rfl
+1092    intro i _
+1093    refine hcal i (fun q =&gt; atom (pick q) i) (hpick i) ?_
+1094    intro q</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a></small></article><article class="decl" id="lean-calibrated_core_accuracy"><h3><code>calibrated_core_accuracy</code></h3><p class="muted">LearningDynamics.lean · line 1111</p><pre><code>1111  theorem calibrated_core_accuracy {X : Type*} [MeasurableSpace X] (μ : Measure X)
+1112      [IsProbabilityMeasure μ] {n : ℕ} (hn : 2 ≤ n)
+1113      (p : X → Law n) (truth : X → Fin n) (pick : Law n → Fin n)
+1114      (hmax : ∀ x i, (p x).prob i ≤ (p x).prob (pick (p x)))
+1115      (hcal : CalibratedMoments μ p truth)
+1116      (hpick : ∀ a, Measurable (fun x =&gt; atom (pick (p x)) a))
+1117      (hT : ∀ a, Integrable (fun x =&gt; atom (pick (p x)) a * atom (truth x) a) μ)
+1118      (hP : ∀ a, Integrable (fun x =&gt; atom (pick (p x)) a * (p x).prob a) μ)
+1119      (he : Integrable (fun x =&gt; entropy (p x)) μ)
+1120      (hc : Integrable (fun x =&gt; (p x).prob (pick (p x))) μ)
+1121      (hf : Integrable (fun x =&gt; confidenceRate n (entropy (p x))) μ) :
+1122      confidenceRate n (∫ x, entropy (p x) ∂μ) ≤ ∫ x, correct (pick (p x)) (truth x) ∂μ :=
+1123    calibrated_jensen_bound μ hn p (fun x =&gt; pick (p x)) hmax he hc hf _
+1124      (calibration_accuracy_identity μ p truth pick hcal hpick hT hP)</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a></small></article><article class="decl" id="lean-probability_ge_confidenceRate"><h3><code>probability_ge_confidenceRate</code></h3><p class="muted">LearningDynamics.lean · line 500</p><pre><code>0500  theorem probability_ge_confidenceRate {n : ℕ} (hn : 2 ≤ n) (p : Law n) (t : Fin n)
+0501      (ht : ∀ i, p.prob i ≤ p.prob t) :
+0502      confidenceRate n (entropy p) ≤ p.prob t := by
+0503    have h := entropy_ge_logLoss_of_max hn p t ht
+0504    have h' := (div_le_iff₀ (log_card_pos hn)).mp h
+0505    have hp : 0 &lt; p.prob t := by
+0506      by_contra h₀
+0507      have hz (i : Fin n) : p.prob i = 0 :=
+0508        le_antisymm ((ht i).trans (le_of_not_gt h₀)) (p.nonneg i)
+0509      simpa [hz] using p.total
+0510    rw [← Real.exp_log hp]
+0511    exact Real.exp_le_exp.mpr (by nlinarith)</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a> · <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-Ensemble"><h3><code>Ensemble</code></h3><p class="muted">LearningDynamics.lean · line 775</p><pre><code>0775  structure Ensemble {X : Type*} [MeasurableSpace X] (C : ℕ) where
+0776    count : ℕ
+0777    domain : Fin count → Set X
+0778    measurable_domain : ∀ i, MeasurableSet (domain i)
+0779    predict : ∀ i, domain i → Law C
+0780    nativeEntropy : ∀ i, domain i → ℝ
+0781    nativeLoss : ∀ i, domain i → ℝ≥0∞</code></pre><small>Back to <a href="#paper-3-1">Definition 3.1</a></small></article><article class="decl" id="lean-Ensemble-knowledgeDomain"><h3><code>Ensemble.knowledgeDomain</code></h3><p class="muted">LearningDynamics.lean · line 783</p><pre><code>0783  def Ensemble.knowledgeDomain {X : Type*} [MeasurableSpace X] {C : ℕ} (U : Ensemble (X := X) C) :
+0784      Set X := ⋃ i, U.domain i</code></pre><small>Back to <a href="#paper-3-1">Definition 3.1</a></small></article><article class="decl" id="lean-Ensemble-active"><h3><code>Ensemble.active</code></h3><p class="muted">LearningDynamics.lean · line 786</p><pre><code>0786  def Ensemble.active {X : Type*} [MeasurableSpace X] {C : ℕ} (U : Ensemble (X := X) C)
+0787      (x : X) : Finset (Fin U.count) := Finset.univ.filter (fun i =&gt; x ∈ U.domain i)</code></pre><small>Back to <a href="#paper-3-1">Definition 3.1</a></small></article><article class="decl" id="lean-Ensemble-activeModels"><h3><code>Ensemble.activeModels</code></h3><p class="muted">LearningDynamics.lean · line 793</p><pre><code>0793  def Ensemble.activeModels {X : Type*} [MeasurableSpace X] {C : ℕ} (U : Ensemble (X := X) C) :
+0794      Finset (Fin U.count) := Finset.univ.filter (fun i =&gt; (U.domain i).Nonempty)</code></pre><small>Back to <a href="#paper-3-1">Definition 3.1</a></small></article><article class="decl" id="lean-Ensemble-active_card_le"><h3><code>Ensemble.active_card_le</code></h3><p class="muted">LearningDynamics.lean · line 796</p><pre><code>0796  theorem Ensemble.active_card_le {X : Type*} [MeasurableSpace X] {C : ℕ}
+0797      (U : Ensemble (X := X) C) (x : X) : (U.active x).card ≤ U.activeModels.card := by
+0798    apply Finset.card_le_card
+0799    intro i hi
+0800    simp only [activeModels, Finset.mem_filter, Finset.mem_univ, true_and]
+0801    exact ⟨x,(U.mem_active).mp hi⟩</code></pre><small>Back to <a href="#paper-3-1">Definition 3.1</a></small></article><article class="decl" id="lean-average"><h3><code>average</code></h3><p class="muted">LearningDynamics.lean · line 217</p><pre><code>0217  def average {m n : ℕ} (hm : 0 &lt; m) (pred : Fin m → Law n) : Law n where
+0218    prob a := (∑ i, (pred i).prob a) / m
+0219    nonneg a := div_nonneg (Finset.sum_nonneg (fun i _ =&gt; (pred i).nonneg a)) (by positivity)
+0220    total := by
+0221      rw [← Finset.sum_div, Finset.sum_comm]
+0222      simp only [Law.total, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+0223      exact div_self (by exact_mod_cast hm.ne')</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article class="decl" id="lean-js"><h3><code>js</code></h3><p class="muted">LearningDynamics.lean · line 227</p><pre><code>0227  def js {m n : ℕ} (hm : 0 &lt; m) (pred : Fin m → Law n) : ℝ :=
+0228    entropy (average hm pred) - averageValue (fun i =&gt; entropy (pred i))</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article class="decl" id="lean-js_nonneg"><h3><code>js_nonneg</code></h3><p class="muted">LearningDynamics.lean · line 257</p><pre><code>0257  theorem js_nonneg {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n) (pred : Fin m → Law n) :
+0258      0 ≤ js hm pred := by
+0259    have hne : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+0260    have h (a : Fin n) := meanNegMulLog Finset.univ (fun i =&gt; (pred i).prob a)
+0261      Finset.univ_nonempty (fun i _ =&gt; (pred i).nonneg a)
+0262    have hh := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin n))) (fun a _ =&gt; h a)
+0263    simp only [Finset.card_univ,Fintype.card_fin, ← Finset.mul_sum] at hh
+0264    rw [Finset.sum_comm] at hh
+0265    unfold js averageValue entropy entropyRaw
+0266    apply sub_nonneg.mpr
+0267    rw [← Finset.sum_div, div_right_comm]
+0268    apply div_le_div_of_nonneg_right _ (log_card_pos hn).le
+0269    apply (div_le_iff₀ (show 0 &lt; (m : ℝ) by positivity)).mpr
+0270    simpa [average,mul_comm] using hh</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article class="decl" id="lean-rjsTruth"><h3><code>rjsTruth</code></h3><p class="muted">LearningDynamics.lean · line 230</p><pre><code>0230  def rjsTruth {m n : ℕ} (hm : 0 &lt; m) (q : Law n) (pred : Fin m → Law n) : ℝ :=
+0231    averageValue (fun i =&gt; crossEntropy q (pred i)) - crossEntropy q (average hm pred)</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article class="decl" id="lean-Ensemble-localJS"><h3><code>Ensemble.localJS</code></h3><p class="muted">LearningDynamics.lean · line 811</p><pre><code>0811  def Ensemble.localJS {X : Type*} [MeasurableSpace X] {C : ℕ}
+0812      (U : Ensemble (X := X) C) (x : X) : ℝ :=
+0813    if h : 0 &lt; (U.active x).card then js h (U.localTable x) else 0</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article class="decl" id="lean-entropy_zero_iff_point"><h3><code>entropy_zero_iff_point</code></h3><p class="muted">LearningDynamics.lean · line 717</p><pre><code>0717  theorem entropy_zero_iff_point {n : ℕ} (hn : 2 ≤ n) (p : Law n) :
+0718      entropy p = 0 ↔ ∃ i, p = .point i := by
+0719    constructor
+0720    · intro hp
+0721      have hsum : entropyRaw p.prob = 0 := (div_eq_zero_iff.mp hp).resolve_right (log_card_pos hn).ne'
+0722      have hterm (i : Fin n) : Real.negMulLog (p.prob i) = 0 := by
+0723        have hi := Finset.single_le_sum (s := (Finset.univ : Finset (Fin n)))
+0724          (f := fun j =&gt; Real.negMulLog (p.prob j))
+0725          (fun j _ =&gt; Real.negMulLog_nonneg (p.nonneg j) (p.le_one j)) (Finset.mem_univ i)
+0726        exact le_antisymm (by simpa [entropyRaw,hsum] using (hi.trans_eq hsum))
+0727          (Real.negMulLog_nonneg (p.nonneg i) (p.le_one i))
+0728      obtain ⟨t,ht⟩ := exists_positive_coordinate p
+0729      have ht₁ : p.prob t = 1 := le_antisymm (p.le_one t)
+0730        (le_of_not_gt fun h =&gt; (negMulLog_pos_of_prob ht h).ne' (hterm t))
+0731      refine ⟨t,Law.ext_prob (funext fun i =&gt; ?_)⟩
+0732      by_cases h : i = t</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-shared_atom_of_zero_pooled_entropy"><h3><code>shared_atom_of_zero_pooled_entropy</code></h3><p class="muted">LearningDynamics.lean · line 742</p><pre><code>0742  theorem shared_atom_of_zero_pooled_entropy {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+0743      (p : Fin m → Law n) (h : entropy (average hm p) = 0) :
+0744      ∃ t, ∀ i, p i = .point t := by
+0745    obtain ⟨t,ht⟩ := (entropy_zero_iff_point hn (average hm p)).mp h
+0746    refine ⟨t,fun i =&gt; Law.ext_prob (funext fun a =&gt; ?_)⟩
+0747    have hoff (j : Fin m) (b : Fin n) (hb : b ≠ t) : (p j).prob b = 0 := by
+0748      have hz : (average hm p).prob b = 0 := by rw [ht]; simp [Law.point,atom,hb]
+0749      change (∑ i, (p i).prob b)/(m : ℝ) = 0 at hz
+0750      have hsum := (div_eq_zero_iff.mp hz).resolve_right (by positivity)
+0751      have hh := Finset.single_le_sum (s := (Finset.univ : Finset (Fin m)))
+0752        (f := fun k =&gt; (p k).prob b) (fun k _ =&gt; (p k).nonneg b) (Finset.mem_univ j)
+0753      exact le_antisymm (hh.trans_eq hsum) ((p j).nonneg b)
+0754    by_cases h₀ : a = t
+0755    · subst a
+0756      have htotal := (p i).total
+0757      rw [Finset.sum_eq_single t (fun j _ hj =&gt; hoff i j hj) (fun h =&gt; (h (Finset.mem_univ _)).elim)] at htotal</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-zero_js_and_sum_entropy_shared"><h3><code>zero_js_and_sum_entropy_shared</code></h3><p class="muted">LearningDynamics.lean · line 762</p><pre><code>0762  theorem zero_js_and_sum_entropy_shared {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+0763      (p : Fin m → Law n) (hjs : js hm p = 0) (hs : (∑ i, entropy (p i)) = 0) :
+0764      ∃ t, ∀ i, p i = .point t := by
+0765    unfold js averageValue at hjs
+0766    rw [hs,zero_div,sub_zero] at hjs
+0767    exact shared_atom_of_zero_pooled_entropy hm hn p hjs</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-entropyCore"><h3><code>entropyCore</code></h3><p class="muted">LearningDynamics.lean · line 665</p><pre><code>0665  def entropyCore {X : Type*} (meanEntropy sumEntropy : X → ℝ) (τ : ℝ) : Set X :=
+0666    {x | max (meanEntropy x) (sumEntropy x) &lt; τ}</code></pre><small>Back to <a href="#paper-3-7">Definition 3.7</a></small></article><article class="decl" id="lean-Ensemble-localMeanEntropy"><h3><code>Ensemble.localMeanEntropy</code></h3><p class="muted">LearningDynamics.lean · line 815</p><pre><code>0815  def Ensemble.localMeanEntropy {X : Type*} [MeasurableSpace X] {C : ℕ}
+0816      (U : Ensemble (X := X) C) (x : X) : ℝ :=
+0817    if h : 0 &lt; (U.active x).card then entropy (average h (U.localTable x)) else 1</code></pre><small>Back to <a href="#paper-3-7">Definition 3.7</a></small></article><article class="decl" id="lean-Ensemble-localSumEntropy"><h3><code>Ensemble.localSumEntropy</code></h3><p class="muted">LearningDynamics.lean · line 819</p><pre><code>0819  def Ensemble.localSumEntropy {X : Type*} [MeasurableSpace X] {C : ℕ}
+0820      (U : Ensemble (X := X) C) (x : X) : ℝ :=
+0821    if 0 &lt; (U.active x).card then
+0822      ∑ i : ↥(U.active x), U.nativeEntropy i.val ⟨x,U.mem_active.mp i.property⟩
+0823    else 1</code></pre><small>Back to <a href="#paper-3-7">Definition 3.7</a></small></article><article class="decl" id="lean-Ensemble-core"><h3><code>Ensemble.core</code></h3><p class="muted">LearningDynamics.lean · line 831</p><pre><code>0831  def Ensemble.core {X : Type*} [MeasurableSpace X] {C : ℕ}
+0832      (U : Ensemble (X := X) C) (τ : ℝ) : Set X :=
+0833    entropyCore U.localMeanEntropy U.localSumEntropy τ</code></pre><small>Back to <a href="#paper-3-7">Definition 3.7</a></small></article><article class="decl" id="lean-Ensemble-core_covered"><h3><code>Ensemble.core_covered</code></h3><p class="muted">LearningDynamics.lean · line 835</p><pre><code>0835  theorem Ensemble.core_covered {X : Type*} [MeasurableSpace X] {C : ℕ}
+0836      (U : Ensemble (X := X) C) {τ : ℝ} (hτ : τ &lt; 1) :
+0837      U.core τ ⊆ U.knowledgeDomain := by
+0838    intro x hx
+0839    by_contra h
+0840    have ha : ¬ 0 &lt; (U.active x).card := by
+0841      intro hp
+0842      obtain ⟨i,hi⟩ := Finset.card_pos.mp hp
+0843      exact h (mem_iUnion.mpr ⟨i,U.mem_active.mp hi⟩)
+0844    have ha' : ¬ (U.active x).Nonempty := fun hne =&gt; ha (Finset.card_pos.mpr hne)
+0845    have hh : (1 : ℝ) &lt; τ := by
+0846      simpa [Ensemble.core, entropyCore,localMeanEntropy,localSumEntropy,ha,ha'] using hx
+0847    exact (not_lt_of_ge hτ.le) hh</code></pre><small>Back to <a href="#paper-3-7">Definition 3.7</a></small></article><article class="decl" id="lean-common_core_same_unique_label"><h3><code>common_core_same_unique_label</code></h3><p class="muted">LearningDynamics.lean · line 1013</p><pre><code>1013  theorem common_core_same_unique_label {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+1014      (p : Fin m → Law n) (t : Fin n) (pick : Fin m → Fin n) {τ : ℝ}
+1015      (hmean : ∀ a, (average hm p).prob a ≤ (average hm p).prob t)
+1016      (hmax : ∀ i a, (p i).prob a ≤ (p i).prob (pick i))
+1017      (he : entropy (average hm p) &lt; τ) (hei : ∀ i, entropy (p i) &lt; τ)
+1018      (hτ : 1-1/(2*(m : ℝ)) ≤ confidenceRate n τ) :
+1019      (∀ i, pick i = t) ∧ (∀ i a, a ≠ t → (p i).prob a &lt; (p i).prob t) := by
+1020    have hm₀ : 0 &lt; (m : ℝ) := by exact_mod_cast hm
+1021    have hm₁ : (1 : ℝ) ≤ m := by exact_mod_cast hm
+1022    have hh : (1/2 : ℝ) ≤ confidenceRate n τ := by
+1023      apply le_trans _ hτ
+1024      have h : 1/(2*(m : ℝ)) ≤ 1/2 :=
+1025        div_le_div_of_nonneg_left zero_le_one (by norm_num) (by linarith)
+1026      linarith
+1027    have hmatch : ∀ i, pick i = t := by
+1028      intro i</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-jsAlong"><h3><code>jsAlong</code></h3><p class="muted">LearningDynamics.lean · line 233</p><pre><code>0233  def jsAlong {m n : ℕ} (hm : 0 &lt; m) (q : Law n) (pred : Fin m → Law n) (s : ℝ) : ℝ :=
+0234    movingEntropy (average hm pred) q s - averageValue (fun i =&gt; movingEntropy (pred i) q s)</code></pre><small>Back to <a href="#paper-3-9">Proposition 3.9</a></small></article><article class="decl" id="lean-js_conservation_derivative"><h3><code>js_conservation_derivative</code></h3><p class="muted">LearningDynamics.lean · line 238</p><pre><code>0238  theorem js_conservation_derivative {m n : ℕ} (hm : 0 &lt; m) (q : Law n) (pred : Fin m → Law n)
+0239      (hp : ∀ i a, 0 &lt; (pred i).prob a ∨ q.prob a = 0) :
+0240      HasDerivAt (jsAlong hm q pred) (-(js hm pred + rjsTruth hm q pred)) 0 := by
+0241    have hmean (a : Fin n) : 0 &lt; (average hm pred).prob a ∨ q.prob a = 0 := by
+0242      by_cases hz : q.prob a = 0
+0243      · exact Or.inr hz
+0244      · left
+0245        change 0 &lt; (∑ i, (pred i).prob a) / m
+0246        refine div_pos ?_ (by positivity)
+0247        have hne : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+0248        exact Finset.sum_pos (fun i _ =&gt; (hp i a).resolve_right hz) Finset.univ_nonempty
+0249    have he := entropy_conservation_derivative (average hm pred) q hmean
+0250    have hs := HasDerivAt.fun_sum (u := Finset.univ)
+0251      (fun i _ =&gt; entropy_conservation_derivative (pred i) q (hp i))
+0252    convert he.sub (hs.div_const (m : ℝ)) using 1
+0253    unfold js rjsTruth averageValue</code></pre><small>Back to <a href="#paper-3-9">Proposition 3.9</a></small></article><article class="decl" id="lean-ensemble_conservation_integral"><h3><code>ensemble_conservation_integral</code></h3><p class="muted">LearningDynamics.lean · line 1182</p><pre><code>1182  theorem ensemble_conservation_integral {X : Type*} [MeasurableSpace X] (μ : Measure X)
+1183      (S : Set X) {n : ℕ} (m : X → ℕ) (hm : ∀ x, 0 &lt; m x)
+1184      (truth : X → Law n) (p : ∀ x, Fin (m x) → Law n)
+1185      (h : ∀ᵐ x ∂μ.restrict S, ∀ i a, 0 &lt; (p x i).prob a ∨ (truth x).prob a = 0)
+1186      (hi : IntegrableOn (fun x =&gt; js (hm x) (p x)) S μ)
+1187      (hj : IntegrableOn (fun x =&gt; rjsTruth (hm x) (truth x) (p x)) S μ) :
+1188      -(∫ x in S, deriv (jsAlong (hm x) (truth x) (p x)) 0 ∂μ) =
+1189        (∫ x in S, js (hm x) (p x) ∂μ) + ∫ x in S, rjsTruth (hm x) (truth x) (p x) ∂μ := by
+1190    rw [integral_congr_ae (h.mono fun x hx =&gt; (js_conservation_derivative (hm x) (truth x) (p x) hx).deriv)]
+1191    rw [integral_neg, neg_neg, integral_add hi hj]</code></pre><small>Back to <a href="#paper-3-9">Proposition 3.9</a></small></article><article class="decl" id="lean-EnsembleLearningProcess"><h3><code>EnsembleLearningProcess</code></h3><p class="muted">LearningDynamics.lean · line 849</p><pre><code>0849  structure EnsembleLearningProcess {X : Type*} [MeasurableSpace X] (C : ℕ) where
+0850    state : ℕ → Ensemble (X := X) C
+0851    identify : ∀ k, Fin (state k).count ↪ Fin (state (k+1)).count
+0852    increasing : Monotone (fun k =&gt; (state k).knowledgeDomain)
+0853    loss : ℕ → ℝ≥0∞
+0854    decreasing : StrictAnti loss</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article class="decl" id="lean-Ensemble-localSumLoss"><h3><code>Ensemble.localSumLoss</code></h3><p class="muted">LearningDynamics.lean · line 825</p><pre><code>0825  def Ensemble.localSumLoss {X : Type*} [MeasurableSpace X] {C : ℕ}
+0826      (U : Ensemble (X := X) C) (x : X) : ℝ≥0∞ :=
+0827    if 0 &lt; (U.active x).card then
+0828      ∑ i : ↥(U.active x), U.nativeLoss i.val ⟨x,U.mem_active.mp i.property⟩
+0829    else 1</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article class="decl" id="lean-EnsembleLearningProcess-successful"><h3><code>EnsembleLearningProcess.successful</code></h3><p class="muted">LearningDynamics.lean · line 856</p><pre><code>0856  def EnsembleLearningProcess.successful {X : Type*} [MeasurableSpace X] {C : ℕ}
+0857      (P : EnsembleLearningProcess (X := X) C) : Prop := Tendsto P.loss atTop (𝓝 0)</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article class="decl" id="lean-sumEntropy_le_omega_sumLoss"><h3><code>sumEntropy_le_omega_sumLoss</code></h3><p class="muted">LearningDynamics.lean · line 920</p><pre><code>0920  theorem sumEntropy_le_omega_sumLoss {m n : ℕ} (hn : 2 ≤ n) (p : Fin m → Law n)
+0921      (t : Fin n) (hp : ∀ i, 0 &lt; (p i).prob t) :
+0922      (∑ i, entropy (p i)) ≤ m * omegaBound n (ensembleLoss p t) := by
+0923    calc
+0924      _ ≤ ∑ _i : Fin m, omegaBound n (ensembleLoss p t) := by
+0925        apply Finset.sum_le_sum
+0926        intro i _
+0927        apply (entropy_le_omega hn (p i) t (hp i)).trans
+0928        exact omegaBound_monotoneOn hn (logLoss_nonneg hn (p i) t) (ensembleLoss_nonneg hn p t)
+0929          (Finset.single_le_sum (fun j _ =&gt; logLoss_nonneg hn (p j) t) (Finset.mem_univ i))
+0930      _ = _ := by simp</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article class="decl" id="lean-pooledEntropy_le_omega_sumLoss"><h3><code>pooledEntropy_le_omega_sumLoss</code></h3><p class="muted">LearningDynamics.lean · line 933</p><pre><code>0933  theorem pooledEntropy_le_omega_sumLoss {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+0934      (p : Fin m → Law n) (t : Fin n) (hp : ∀ i, 0 &lt; (p i).prob t) :
+0935      entropy (average hm p) ≤ omegaBound n (ensembleLoss p t) := by
+0936    have hm₀ : 0 &lt; (m : ℝ) := by exact_mod_cast hm
+0937    let δ := Real.exp (-Real.log n*ensembleLoss p t)
+0938    have hδ : 0 &lt; δ := Real.exp_pos _
+0939    have hprob (i : Fin m) : δ ≤ (p i).prob t := by
+0940      dsimp [δ]
+0941      rw [← Real.exp_log (hp i)]
+0942      apply Real.exp_le_exp.mpr
+0943      have hi : logLoss (p i) t ≤ ensembleLoss p t :=
+0944        Finset.single_le_sum (fun j _ =&gt; logLoss_nonneg hn (p j) t) (Finset.mem_univ i)
+0945      have h := (div_le_iff₀ (log_card_pos hn)).mp hi
+0946      unfold logLoss at h
+0947      linarith
+0948    have hav : δ ≤ (average hm p).prob t := by</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article class="decl" id="lean-ensemble_vanishes_from_envelopes"><h3><code>ensemble_vanishes_from_envelopes</code></h3><p class="muted">LearningDynamics.lean · line 978</p><pre><code>0978  theorem ensemble_vanishes_from_envelopes {C : ℕ} (K : ℝ)
+0979      {E H J : ℕ → ℝ} (hE : Tendsto E atTop (𝓝 0))
+0980      (hH : ∀ k, 0 ≤ H k ∧ H k ≤ K*omegaBound C (E k))
+0981      (hJ : ∀ k, 0 ≤ J k ∧ J k ≤ omegaBound C (E k)) :
+0982      Tendsto H atTop (𝓝 0) ∧ Tendsto J atTop (𝓝 0) := by
+0983    have ht := (omegaBound_continuous C).continuousAt.tendsto.comp hE
+0984    rw [omegaBound_zero] at ht
+0985    have hKt : Tendsto (fun k =&gt; K*omegaBound C (E k)) atTop (𝓝 0) := by
+0986      simpa using (tendsto_const_nhds (x := K)).mul ht
+0987    exact ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hKt
+0988      (fun k =&gt; (hH k).1) (fun k =&gt; (hH k).2), entropy_vanishes_from_quantitative_bound hE hJ⟩</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article class="decl" id="lean-entropyCore_markov"><h3><code>entropyCore_markov</code></h3><p class="muted">LearningDynamics.lean · line 676</p><pre><code>0676  theorem entropyCore_markov {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0677      (h s : X → ℝ≥0∞) (τ : ℝ≥0∞) (hh : Measurable h) (hs : Measurable s)
+0678      (j : X → ℝ≥0∞) (hj : Measurable j) (hjh : ∀ x, h x ≤ j x + s x) :
+0679      τ * μ (entropyCoreExt h s τ)ᶜ ≤ (∫⁻ x, j x ∂μ) + (∫⁻ x, s x ∂μ) := by
+0680    have hmax : Measurable (fun x =&gt; max (h x) (s x)) := hh.max hs
+0681    have he : (entropyCoreExt h s τ)ᶜ = {x | τ ≤ max (h x) (s x)} := by
+0682      ext x
+0683      change (¬ max (h x) (s x) &lt; τ) ↔ τ ≤ max (h x) (s x)
+0684      exact not_lt
+0685    rw [he]
+0686    calc
+0687      _ ≤ ∫⁻ x, max (h x) (s x) ∂μ := mul_meas_ge_le_lintegral hmax τ
+0688      _ ≤ ∫⁻ x, j x+s x ∂μ := lintegral_mono fun x =&gt; max_le (hjh x) (le_add_self)
+0689      _ = _ := lintegral_add_left hj _</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-entropyCore_loss_markov"><h3><code>entropyCore_loss_markov</code></h3><p class="muted">LearningDynamics.lean · line 691</p><pre><code>0691  theorem entropyCore_loss_markov {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0692      (h s e : X → ℝ≥0∞) (τ δ : ℝ≥0∞) (he : Measurable e)
+0693      (hsmall : ∀ x, e x &lt; δ → max (h x) (s x) &lt; τ) :
+0694      δ * μ (entropyCoreExt h s τ)ᶜ ≤ ∫⁻ x, e x ∂μ := by
+0695    calc
+0696      _ ≤ δ * μ {x | δ ≤ e x} := by
+0697        gcongr
+0698        intro x hx
+0699        exact le_of_not_gt (fun ht =&gt; hx (hsmall x ht))
+0700      _ ≤ _ := mul_meas_ge_le_lintegral he δ</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-quantitative_core_local"><h3><code>quantitative_core_local</code></h3><p class="muted">LearningDynamics.lean · line 964</p><pre><code>0964  theorem quantitative_core_local {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+0965      (p : Fin m → Law n) (t : Fin n) (hp : ∀ i, 0 &lt; (p i).prob t) :
+0966      max (entropy (average hm p)) (∑ i, entropy (p i)) ≤
+0967        (m : ℝ) * omegaBound n (ensembleLoss p t) := by
+0968    have h₁ := pooledEntropy_le_omega_sumLoss hm hn p t hp
+0969    have h₂ := sumEntropy_le_omega_sumLoss hn p t hp
+0970    have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
+0971    have hn₀ : 0 ≤ omegaBound n (ensembleLoss p t) := by
+0972      rw [← omegaBound_zero n]
+0973      exact omegaBound_monotoneOn hn (show (0 : ℝ) ∈ Ici 0 by simp) (ensembleLoss_nonneg hn p t) (ensembleLoss_nonneg hn p t)
+0974    exact max_le (h₁.trans (le_mul_of_one_le_left hn₀ hm')) h₂</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-majority_correct_lower"><h3><code>majority_correct_lower</code></h3><p class="muted">LearningDynamics.lean · line 597</p><pre><code>0597  theorem majority_correct_lower {n : ℕ} (p : Law n) (pick t : Fin n)
+0598      (hmax : ∀ i, p.prob i ≤ p.prob pick) : 2*p.prob t-1 ≤ correct pick t := by
+0599    by_cases h : pick = t
+0600    · simp [correct,h]; linarith [p.le_one t]
+0601    · have hh : p.prob t + p.prob pick ≤ 1 := by
+0602        have ht : t ∈ (Finset.univ : Finset (Fin n)).erase pick :=
+0603          Finset.mem_erase.mpr ⟨Ne.symm h,Finset.mem_univ _⟩
+0604        have hle := Finset.single_le_sum
+0605          (s := (Finset.univ : Finset (Fin n)).erase pick) (fun i _ =&gt; p.nonneg i) ht
+0606        have hsum := Finset.sum_erase_add Finset.univ p.prob (Finset.mem_univ pick)
+0607        rw [p.total] at hsum
+0608        linarith
+0609      simp [correct,h]
+0610      linarith [hmax t]</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article class="decl" id="lean-collision_ge_confidence"><h3><code>collision_ge_confidence</code></h3><p class="muted">LearningDynamics.lean · line 612</p><pre><code>0612  theorem collision_ge_confidence {n : ℕ} (hn : 2 ≤ n) (p : Law n) :
+0613      confidenceRate n (entropy p) ≤ ∑ i, p.prob i * p.prob i := by
+0614    let A := (Finset.univ : Finset (Fin n)).filter (fun i =&gt; 0 &lt; p.prob i)
+0615    have hA : ∑ i ∈ A, p.prob i = 1 := by
+0616      rw [← p.total, Finset.sum_filter]
+0617      apply Finset.sum_congr rfl
+0618      intro i _
+0619      by_cases h : 0 &lt; p.prob i
+0620      · simp [h]
+0621      · have h' := le_antisymm (le_of_not_gt h) (p.nonneg i)
+0622        simp [h'];
+0623    have hsum (f : ℝ → ℝ) :
+0624        (∑ i ∈ A, p.prob i * f (p.prob i)) = ∑ i, p.prob i * f (p.prob i) := by
+0625      unfold A
+0626      rw [Finset.sum_filter]
+0627      apply Finset.sum_congr rfl</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article class="decl" id="lean-calibration_collision_identity"><h3><code>calibration_collision_identity</code></h3><p class="muted">LearningDynamics.lean · line 1098</p><pre><code>1098  theorem calibration_collision_identity {X : Type*} [MeasurableSpace X] {n : ℕ}
+1099      (μ : Measure X) (p : X → Law n) (truth : X → Fin n)
+1100      (hcal : CalibratedMoments μ p truth) (hp : ∀ a, Measurable (fun x =&gt; (p x).prob a))
+1101      (hT : ∀ a, Integrable (fun x =&gt; (p x).prob a * atom (truth x) a) μ)
+1102      (hP : ∀ a, Integrable (fun x =&gt; (p x).prob a * (p x).prob a) μ) :
+1103      (∫ x, (p x).prob (truth x) ∂μ) = ∫ x, ∑ a, (p x).prob a * (p x).prob a ∂μ := by
+1104    have hv (x : X) : (p x).prob (truth x) = ∑ i, (p x).prob i * atom (truth x) i := by
+1105      simp [atom,mul_ite]
+1106    simp_rw [hv]
+1107    rw [integral_finset_sum _ (fun i _ =&gt; hT i),integral_finset_sum _ (fun i _ =&gt; hP i)]
+1108    exact Finset.sum_congr rfl (fun i _ =&gt; hcal i (fun q =&gt; q.prob i) (hp i)
+1109      (fun q =&gt; by rw [abs_of_nonneg (q.nonneg i)]; exact q.le_one i))</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article class="decl" id="lean-ensemble_jensen_accuracy"><h3><code>ensemble_jensen_accuracy</code></h3><p class="muted">LearningDynamics.lean · line 1133</p><pre><code>1133  theorem ensemble_jensen_accuracy {X : Type*} [MeasurableSpace X] (μ : Measure X)
+1134      [IsProbabilityMeasure μ] {m n : ℕ} (hm : 0 &lt; m) (hn : 2 ≤ n)
+1135      (p : X → Fin m → Law n) (truth predict : X → Fin n)
+1136      (hmax : ∀ x a, (average hm (p x)).prob a ≤ (average hm (p x)).prob (predict x))
+1137      (hE : ∀ i, Integrable (fun x =&gt; entropy (p x i)) μ)
+1138      (hG : ∀ i, Integrable (fun x =&gt; confidenceRate n (entropy (p x i))) μ)
+1139      (hK : ∀ i, Integrable (fun x =&gt; ∑ a, (p x i).prob a*(p x i).prob a) μ)
+1140      (hTruth : ∀ i, Integrable (fun x =&gt; (p x i).prob (truth x)) μ)
+1141      (hCorrect : Integrable (fun x =&gt; correct (predict x) (truth x)) μ)
+1142      (hcal : ∀ i, (∫ x, (p x i).prob (truth x) ∂μ) =
+1143        ∫ x, ∑ a, (p x i).prob a*(p x i).prob a ∂μ) :
+1144      2*confidenceRate n ((∑ i, ∫ x, entropy (p x i) ∂μ)/(m : ℝ))-1 ≤
+1145        ∫ x, correct (predict x) (truth x) ∂μ := by
+1146    let e := fun i =&gt; ∫ x, entropy (p x i) ∂μ
+1147    have hpos : 0 &lt; (m : ℝ) := by exact_mod_cast hm
+1148    have hsup := (confidenceRate_convex n).map_sum_le (t := (Finset.univ : Finset (Fin m)))</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article class="decl" id="lean-calibrated_ensemble_linear_bound"><h3><code>calibrated_ensemble_linear_bound</code></h3><p class="muted">LearningDynamics.lean · line 655</p><pre><code>0655  theorem calibrated_ensemble_linear_bound {n : ℕ} {h acc : ℝ}
+0656      (hm : 2*confidenceRate n h-1 ≤ acc) : 1-2*Real.log n*h ≤ acc := by
+0657    have h' := Real.add_one_le_exp (-Real.log n*h)
+0658    unfold confidenceRate at hm
+0659    linarith</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article class="decl" id="lean-jsCore"><h3><code>jsCore</code></h3><p class="muted">LearningDynamics.lean · line 539</p><pre><code>0539  def jsCore {X : Type*} (score : X → ℝ) (τ : ℝ) : Set X := {x | score x ≤ τ}</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article class="decl" id="lean-coverage"><h3><code>coverage</code></h3><p class="muted">LearningDynamics.lean · line 541</p><pre><code>0541  def coverage {X : Type*} [MeasurableSpace X] (μ : Measure X) (S : Set X) : ℝ := μ.real S</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article class="decl" id="lean-empiricalMass"><h3><code>empiricalMass</code></h3><p class="muted">LearningDynamics.lean · line 543</p><pre><code>0543  def empiricalMass {X : Type*} (D : Set X) {N : ℕ} (samples : Fin N → X) : ℝ :=
+0544    ((Finset.univ.filter (fun i =&gt; samples i ∈ D)).card : ℝ) / N</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article class="decl" id="lean-coreAccuracy"><h3><code>coreAccuracy</code></h3><p class="muted">LearningDynamics.lean · line 546</p><pre><code>0546  def coreAccuracy (covered errors : ℝ) : ℝ := 1 - errors/covered</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article class="decl" id="lean-maskedScore_event"><h3><code>maskedScore_event</code></h3><p class="muted">LearningDynamics.lean · line 1056</p><pre><code>1056  theorem maskedScore_event {X : Type*} (j : X → ℝ) (error : Set X) {τ : ℝ}
+1057      (hτ : τ &lt; 2) : jsCore (maskedScore j error) τ = jsCore j τ ∩ error := by
+1058    ext x
+1059    by_cases h : x ∈ error &lt;;&gt; simp [jsCore,maskedScore,h,not_le_of_gt hτ]</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article class="decl" id="lean-empirical_lower_bound"><h3><code>empirical_lower_bound</code></h3><p class="muted">LearningDynamics.lean · line 549</p><pre><code>0549  theorem empirical_lower_bound {c r ch rh ε : ℝ}
+0550      (hr : 0 ≤ r) (hc : ε &lt; ch)
+0551      (hcov : |c-ch| ≤ ε) (herr : |r-rh| ≤ ε) :
+0552      coreAccuracy (ch-ε) (rh+ε) ≤ coreAccuracy c r := by
+0553    have hlow : ch-ε ≤ c := by linarith [(abs_le.mp hcov).1]
+0554    have hh : 0 &lt; ch-ε := sub_pos.mpr hc
+0555    have hc₀ := hh.trans_le hlow
+0556    have hhigh : r ≤ rh+ε := by linarith [(abs_le.mp herr).2]
+0557    unfold coreAccuracy
+0558    apply sub_le_sub_left _ _
+0559    exact (div_le_div_of_nonneg_left hr hh hlow).trans (div_le_div_of_nonneg_right hhigh hh.le)</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article class="decl" id="lean-empirical_uniform_error"><h3><code>empirical_uniform_error</code></h3><p class="muted">LearningDynamics.lean · line 562</p><pre><code>0562  theorem empirical_uniform_error {c r ch rh ε κ : ℝ}
+0563      (hr : 0 ≤ r) (hrc : r ≤ c) (hk : ε &lt; κ) (hh : κ ≤ ch)
+0564      (hcov : |c-ch| ≤ ε) (herr : |r-rh| ≤ ε) :
+0565      |coreAccuracy c r-coreAccuracy ch rh| ≤ (2*ε)/κ := by
+0566    have hε : 0 ≤ ε := (abs_nonneg _).trans hcov
+0567    have hk₀ : 0 &lt; κ := hε.trans_lt hk
+0568    have hc : 0 &lt; c := by linarith [(abs_le.mp hcov).1]
+0569    have hch : 0 &lt; ch := hk₀.trans_le hh
+0570    have hfrac : 0 ≤ r/c := div_nonneg hr hc.le
+0571    have hfrac₁ : r/c ≤ 1 := (div_le_iff₀ hc).mpr (by simpa using hrc)
+0572    have heq : coreAccuracy c r-coreAccuracy ch rh =
+0573        -((r-rh)+(r/c)*(ch-c))/ch := by
+0574      unfold coreAccuracy
+0575      field_simp [hc.ne',hch.ne']
+0576      ring
+0577    rw [heq, abs_div, abs_neg, abs_of_nonneg hch.le]</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article class="decl" id="lean-empirical_bounds_simultaneously"><h3><code>empirical_bounds_simultaneously</code></h3><p class="muted">LearningDynamics.lean · line 586</p><pre><code>0586  theorem empirical_bounds_simultaneously {T : Type*} (c r ch rh : T → ℝ)
+0587      {ε κ : ℝ} (hk : ε &lt; κ) (hr : ∀ t, 0 ≤ r t ∧ r t ≤ c t)
+0588      (hcov : ∀ t, |c t-ch t| ≤ ε) (herr : ∀ t, |r t-rh t| ≤ ε) :
+0589      (∀ t, ε &lt; ch t → coreAccuracy (ch t-ε) (rh t+ε) ≤ coreAccuracy (c t) (r t)) ∧
+0590      (∀ t, κ ≤ ch t → |coreAccuracy (c t) (r t)-coreAccuracy (ch t) (rh t)| ≤ (2*ε)/κ) :=
+0591    ⟨fun t ht =&gt; empirical_lower_bound (hr t).1 ht (hcov t) (herr t),
+0592      fun t ht =&gt; empirical_uniform_error (hr t).1 (hr t).2 hk ht (hcov t) (herr t)⟩</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article class="decl" id="lean-two_error_events"><h3><code>two_error_events</code></h3><p class="muted">LearningDynamics.lean · line 1043</p><pre><code>1043  theorem two_error_events {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+1044      (badCoverage badError : Set Ω) {δ : ℝ≥0∞}
+1045      (hc : P badCoverage ≤ δ/2) (he : P badError ≤ δ/2) :
+1046      P (badCoverage ∪ badError) ≤ δ := by
+1047    refine (measure_union_le _ _).trans ((add_le_add hc he).trans_eq ?_)
+1048    rw [← ENNReal.add_div, ← two_mul, mul_comm (2 : ℝ≥0∞), ENNReal.mul_div_cancel_right]
+1049    · exact two_ne_zero
+1050    · exact ENNReal.ofNat_ne_top</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article class="decl" id="lean-EnvironmentFamily"><h3><code>EnvironmentFamily</code></h3><p class="muted">LearningDynamics.lean · line 859</p><pre><code>0859  structure EnvironmentFamily (X E : Type*) [MeasurableSpace X] where
+0860    measure : E → Measure X
+0861    probability : ∀ e, IsProbabilityMeasure (measure e)</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article class="decl" id="lean-Learner"><h3><code>Learner</code></h3><p class="muted">LearningDynamics.lean · line 863</p><pre><code>0863  structure Learner (X E A : Type*) where
+0864    Knowledge : Type
+0865    topology : TopologicalSpace Knowledge
+0866    update : Knowledge → X → Knowledge
+0867    policy : Knowledge → E → A</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article class="decl" id="lean-LifelongPath"><h3><code>LifelongPath</code></h3><p class="muted">LearningDynamics.lean · line 871</p><pre><code>0871  structure LifelongPath {X E A : Type*} (model : Learner X E A)
+0872      (evaluate : A → E → ℝ) (memory : A → ℝ) (ε : ℝ) where
+0873    env : ℕ → E
+0874    sample : ℕ → X
+0875    state : ℕ → model.Knowledge
+0876    recurrence : ∀ k, state (k+1) = model.update (state k) (sample k)
+0877    evaluate_retained : ∀ k,
+0878      evaluate (model.policy (state k) (env (k+1))) (env (k+1)) - ε &lt;
+0879      evaluate (model.policy (state (k+1)) (env (k+1))) (env (k+1))
+0880    memory_retained : ∀ k,
+0881      memory (model.policy (state k) (env (k+1))) - ε &lt;
+0882      memory (model.policy (state (k+1)) (env (k+1)))</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article class="decl" id="lean-LifelongEnsemblePath"><h3><code>LifelongEnsemblePath</code></h3><p class="muted">LearningDynamics.lean · line 884</p><pre><code>0884  structure LifelongEnsemblePath (X E A : Type)
+0885      (evaluate : A → E → ℝ) (memory : ∀ n, (Fin n → A) → ℝ) (ε : ℝ) where
+0886    env : ℕ → E
+0887    sample : ℕ → X
+0888    count : ℕ → ℕ
+0889    learner : ∀ k, Fin (count k) → Learner X E A
+0890    state : ∀ k i, (learner k i).Knowledge
+0891    retained : ∀ k, Fin (count k) ↪ Fin (count (k+1))
+0892    persist : ∀ k i, learner (k+1) (retained k i) = learner k i
+0893    update_retained : ∀ k i, state (k+1) (retained k i) =
+0894      (persist k i).symm ▸ (learner k i).update (state k i) (sample k)
+0895    aggregate : ∀ k, (Fin (count k) → A) → A
+0896    evaluate_retained : ∀ k,
+0897      evaluate (aggregate k (fun i =&gt; (learner k i).policy (state k i) (env (k+1)))) (env (k+1)) - ε &lt;
+0898      evaluate (aggregate (k+1) (fun i =&gt;
+0899        (learner (k+1) i).policy (state (k+1) i) (env (k+1)))) (env (k+1))</code></pre><small>Back to <a href="#paper-4-2">Definition 4.2</a></small></article><article class="decl" id="lean-Ensemble-consensus_at_iff"><h3><code>Ensemble.consensus_at_iff</code></h3><p class="muted">LearningDynamics.lean · line 1459</p><pre><code>1459  theorem Ensemble.consensus_at_iff {X : Type*} [MeasurableSpace X] {C : ℕ}
+1460      (U : Ensemble (X := X) C) (hC : 2 ≤ C) (hN : U.ValidNativeEntropy) (x : X) :
+1461      U.localJS x = 0 ∧ U.localSumEntropy x = 0 ↔
+1462      x ∈ U.knowledgeDomain ∧ ∃ t, U.SharedLabelAt x t := by
+1463    by_cases hx : 0 &lt; (U.active x).card
+1464    · have hc := (U.active_pos_iff_covered x).mp hx
+1465      let I := ↥(U.active x)
+1466      let e : I ≃ Fin (U.active x).card := Fintype.equivFinOfCardEq (Fintype.card_coe (U.active x))
+1467      let native (i : I) := U.nativeEntropy i.val ⟨x,U.mem_active.mp i.property⟩
+1468      have hp (i : I) : 0 ≤ native i ∧ (native i = 0 ↔ entropy (U.localPredict i) = 0) :=
+1469        hN i.val ⟨x,U.mem_active.mp i.property⟩
+1470      have hlocal (i : I) : U.localTable x (e i) = U.localPredict i := by
+1471        change U.localPredict (e.symm (e i)) = _
+1472        simp
+1473      have hrev (t : Fin C) (ht : U.SharedLabelAt x t) : U.localTable x = fun _ =&gt; Law.point t := by
+1474        funext j
+1475        let i := e.symm j</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-Ensemble-sharedLabel_ae_iff_charts"><h3><code>Ensemble.sharedLabel_ae_iff_charts</code></h3><p class="muted">LearningDynamics.lean · line 1516</p><pre><code>1516  theorem Ensemble.sharedLabel_ae_iff_charts {X : Type*} [MeasurableSpace X] {C : ℕ}
+1517      (U : Ensemble (X := X) C) (μ : Measure X) (F : X → Fin C) :
+1518      (∀ᵐ x ∂μ, U.SharedLabelAt x (F x)) ↔
+1519        ∀ i, ∀ᵐ x ∂μ.restrict (U.domain i),
+1520          ∀ hx : x ∈ U.domain i, U.predict i ⟨x,hx⟩ = Law.point (F x) := by
+1521    constructor
+1522    · intro h i
+1523      rw [ae_restrict_iff' (U.measurable_domain i)]
+1524      filter_upwards [h] with x hx
+1525      exact fun _ hmem =&gt; hx i hmem
+1526    · intro h
+1527      have hglobal (i : Fin U.count) := (ae_restrict_iff' (U.measurable_domain i)).mp (h i)
+1528      have h' := Filter.eventually_all.mpr hglobal
+1529      filter_upwards [h'] with x hx
+1530      exact fun i hmem =&gt; hx i hmem hmem</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-Ensemble-zero_totals_iff_gluing"><h3><code>Ensemble.zero_totals_iff_gluing</code></h3><p class="muted">LearningDynamics.lean · line 1534</p><pre><code>1534  theorem Ensemble.zero_totals_iff_gluing {X : Type*} [MeasurableSpace X] {C : ℕ}
+1535      (U : Ensemble (X := X) C) (μ : Measure X) (hC : 2 ≤ C)
+1536      (hN : U.ValidNativeEntropy) (hj : Measurable U.localJS) (hs : Measurable U.localSumEntropy) :
+1537      ((∫⁻ x, ENNReal.ofReal (U.localJS x) ∂μ) = 0 ∧
+1538        (∫⁻ x, ENNReal.ofReal (U.localSumEntropy x) ∂μ) = 0) ↔
+1539        μ U.knowledgeDomainᶜ = 0 ∧ ∃ F : X → Fin C, ∀ i,
+1540          ∀ᵐ x ∂μ.restrict (U.domain i),
+1541            ∀ hx : x ∈ U.domain i, U.predict i ⟨x,hx⟩ = Law.point (F x) := by
+1542    have hj₀ (x : X) : 0 ≤ U.localJS x := by
+1543      unfold Ensemble.localJS
+1544      by_cases h : 0 &lt; (U.active x).card
+1545      · rw [dif_pos h]
+1546        exact js_nonneg h hC _
+1547      · rw [dif_neg h]
+1548    have hs₀ (x : X) : 0 ≤ U.localSumEntropy x := by
+1549      unfold Ensemble.localSumEntropy
+1550      split</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-entropy_zeroExtend_eq_zero_iff"><h3><code>entropy_zeroExtend_eq_zero_iff</code></h3><p class="muted">LearningDynamics.lean · line 1748</p><pre><code>1748  theorem entropy_zeroExtend_eq_zero_iff {n C : ℕ} (hC : 2 ≤ C) (e : Fin n ↪ Fin C)
+1749      (p : Law n) : entropy (p.zeroExtend e) = 0 ↔ entropy p = 0 := by
+1750    have hz : 0 &lt; n := by
+1751      obtain ⟨i,_⟩ := exists_positive_coordinate p
+1752      exact Nat.zero_lt_of_lt i.isLt
+1753    rcases eq_or_lt_of_le (show 1 ≤ n by omega) with he | hn
+1754    · subst n
+1755      have h1 : p.prob 0 = 1 := by simpa using p.total
+1756      unfold entropy
+1757      rw [entropyRaw_zeroExtend]
+1758      simp [entropyRaw,h1]
+1759    · have hn' : 2 ≤ n := by omega
+1760      rw [entropy_zeroExtend_eq hn', mul_eq_zero]
+1761      exact or_iff_right (div_pos (log_card_pos hn') (log_card_pos hC)).ne'</code></pre><small>Back to <a href="#paper-3-6">Theorem 3.6</a></small></article><article class="decl" id="lean-paperCoreUpper"><h3><code>paperCoreUpper</code></h3><p class="muted">LearningDynamics.lean · line 1314</p><pre><code>1314  def paperCoreUpper (C K : ℕ) : ℝ :=
+1315    max (1/2) (1-(1-1/(C : ℝ))/(K : ℝ))</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-paperCoreThreshold"><h3><code>paperCoreThreshold</code></h3><p class="muted">LearningDynamics.lean · line 1317</p><pre><code>1317  def paperCoreThreshold (C K : ℕ) : ℝ :=
+1318    min (1/(C : ℝ)) (min (entropyContribution C (paperCoreUpper C K))
+1319        (entropyContribution C (1/(2*(K : ℝ)))))</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-paper_core_same_unique_label"><h3><code>paper_core_same_unique_label</code></h3><p class="muted">LearningDynamics.lean · line 1363</p><pre><code>1363  theorem paper_core_same_unique_label {m C K : ℕ} (hm : 0 &lt; m) (hC : 2 ≤ C) (hmK : m ≤ K)
+1364      (p : Fin m → Law C) (nativeEntropy : Fin m → ℝ)
+1365      (hn : ∀ i, entropy (p i) ≤ nativeEntropy i) {τ : ℝ}
+1366      (hτ : τ &lt; paperCoreThreshold C K)
+1367      (hmean : entropy (average hm p) &lt; τ) (hsum : (∑ i, nativeEntropy i) &lt; τ) :
+1368      ∃ t, ∀ i a, a ≠ t → (p i).prob a &lt; (p i).prob t := by
+1369    have hm₀ : 0 &lt; (m : ℝ) := by exact_mod_cast hm
+1370    have hK₀ : 0 &lt; (K : ℝ) := by exact_mod_cast (hm.trans_le hmK)
+1371    have hmK' : (m : ℝ) ≤ K := by exact_mod_cast hmK
+1372    have hC₀ : 0 &lt; (C : ℝ) := by positivity
+1373    have hC₂ : 2 ≤ (C : ℝ) := by exact_mod_cast hC
+1374    have hC_inv : (1/(C : ℝ)) ≤ 1/2 :=
+1375      div_le_div_of_nonneg_left zero_le_one (by norm_num) hC₂
+1376    let upper := paperCoreUpper C K
+1377    have hup : (1/2 : ℝ) ≤ upper := le_max_left _ _
+1378    have hE (i : Fin m) : entropy (p i) &lt; τ :=
+1379      (hn i).trans_lt ((Finset.single_le_sum</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-Ensemble-core_common_unique_label"><h3><code>Ensemble.core_common_unique_label</code></h3><p class="muted">LearningDynamics.lean · line 1772</p><pre><code>1772  theorem Ensemble.core_common_unique_label {X : Type*} [MeasurableSpace X] {C K : ℕ}
+1773      (U : Ensemble (X := X) C) (hC : 2 ≤ C) (hK : U.activeModels.card ≤ K)
+1774      (hNative : ∀ i (x : U.domain i), entropy (U.predict i x) ≤ U.nativeEntropy i x)
+1775      {τ : ℝ} (hτ : τ &lt; paperCoreThreshold C K)
+1776      (x : X) (hx : x ∈ U.core τ) :
+1777      ∃ t, ∀ i (hi : x ∈ U.domain i), ∀ a, a ≠ t →
+1778        (U.predict i ⟨x,hi⟩).prob a &lt; (U.predict i ⟨x,hi⟩).prob t := by
+1779    have hC₀ : 0 &lt; (C : ℝ) := by positivity
+1780    have hC₂ : (2 : ℝ) ≤ C := by exact_mod_cast hC
+1781    have hτ₁ : τ &lt; 1 := (hτ.trans_le (min_le_left _ _)).trans_le
+1782      ((div_le_iff₀ hC₀).mpr (by linarith))
+1783    have ha : 0 &lt; (U.active x).card :=
+1784      (U.active_pos_iff_covered x).mpr (U.core_covered hτ₁ hx)
+1785    have hKx : (U.active x).card ≤ K := (U.active_card_le x).trans hK
+1786    let I := ↥(U.active x)
+1787    let eqv : I ≃ Fin (U.active x).card := Fintype.equivFinOfCardEq (Fintype.card_coe (U.active x))
+1788    let native (i : I) : ℝ := U.nativeEntropy i.val ⟨x,U.mem_active.mp i.property⟩</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-entropy_zeroExtend_le_native"><h3><code>entropy_zeroExtend_le_native</code></h3><p class="muted">LearningDynamics.lean · line 1730</p><pre><code>1730  theorem entropy_zeroExtend_le_native {n C : ℕ} (hC : 2 ≤ C) (e : Fin n ↪ Fin C)
+1731      (p : Law n) : entropy (p.zeroExtend e) ≤ entropy p := by
+1732    have hz : 0 &lt; n := by
+1733      obtain ⟨i,_⟩ := exists_positive_coordinate p
+1734      exact Nat.zero_lt_of_lt i.isLt
+1735    rcases eq_or_lt_of_le (show 1 ≤ n by omega) with he | hn
+1736    · subst n
+1737      have h1 : p.prob 0 = 1 := by simpa using p.total
+1738      unfold entropy
+1739      rw [entropyRaw_zeroExtend]
+1740      simp [entropyRaw,h1]
+1741    · have hn' : 2 ≤ n := by omega
+1742      rw [entropy_zeroExtend_eq hn']
+1743      have hl : Real.log (n : ℝ) ≤ Real.log (C : ℝ) :=
+1744        Real.log_le_log (by positivity) (by exact_mod_cast zeroExtend_card_le e)
+1745      exact mul_le_of_le_one_left (entropy_nonneg hn' p)
+1746        ((div_le_iff₀ (log_card_pos hC)).mpr (by simpa using hl))</code></pre><small>Back to <a href="#paper-3-8">Proposition 3.8</a></small></article><article class="decl" id="lean-Ensemble-mean_le_localJS_add_native"><h3><code>Ensemble.mean_le_localJS_add_native</code></h3><p class="muted">LearningDynamics.lean · line 1830</p><pre><code>1830  theorem Ensemble.mean_le_localJS_add_native {X : Type*} [MeasurableSpace X] {C : ℕ}
+1831      (U : Ensemble (X := X) C) (hC : 2 ≤ C)
+1832      (hNative : ∀ i (x : U.domain i), entropy (U.predict i x) ≤ U.nativeEntropy i x)
+1833      (x : X) :
+1834      U.localMeanEntropy x ≤ U.localJS x + U.localSumEntropy x := by
+1835    by_cases ha : 0 &lt; (U.active x).card
+1836    · let I := ↥(U.active x)
+1837      let eqv : I ≃ Fin (U.active x).card := Fintype.equivFinOfCardEq (Fintype.card_coe (U.active x))
+1838      let native (i : I) : ℝ := U.nativeEntropy i.val ⟨x,U.mem_active.mp i.property⟩
+1839      have hN (i : Fin (U.active x).card) : entropy (U.localTable x i) ≤ native (eqv.symm i) :=
+1840        hNative (eqv.symm i).val ⟨x,U.mem_active.mp (eqv.symm i).property⟩
+1841      have hv : (∑ i, entropy (U.localTable x i)) ≤ U.localSumEntropy x := by
+1842        calc
+1843          _ ≤ ∑ i, native (eqv.symm i) := Finset.sum_le_sum fun i _ =&gt; hN i
+1844          _ = _ := by rw [eqv.symm.sum_comp]; simp only [Ensemble.localSumEntropy,if_pos ha]; rfl
+1845      have hcard : (1 : ℝ) ≤ (U.active x).card := by exact_mod_cast ha
+1846      have hdiv : averageValue (fun i =&gt; entropy (U.localTable x i)) ≤ U.localSumEntropy x := by</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-mixed_inverse_cutoff_exists"><h3><code>mixed_inverse_cutoff_exists</code></h3><p class="muted">LearningDynamics.lean · line 1595</p><pre><code>1595  theorem mixed_inverse_cutoff_exists {C : ℕ} (hC : 2 ≤ C) {z : ℝ} (hz : 0 &lt; z) (hz₁ : z &lt; 1) :
+1596      ∃ δ &gt; 0, ∃ t ∈ Finset.Icc 2 C, omegaBound t δ = z ∧
+1597        ∀ n ∈ Finset.Icc 2 C, ∀ e ∈ Set.Ico (0 : ℝ) δ, omegaBound n e &lt; z := by
+1598    classical
+1599    let I := Finset.Icc 2 C
+1600    have hex (n : ℕ) (hn : n ∈ I) : ∃ d ∈ Set.Icc (0 : ℝ) 1, omegaBound n d = z :=
+1601      omegaBound_inv_exists (Finset.mem_Icc.mp hn).1 hz hz₁
+1602    let d (n : ℕ) := if h : n ∈ I then (hex n h).choose else 1
+1603    have hd (n : ℕ) (hn : n ∈ I) : d n ∈ Set.Icc (0 : ℝ) 1 ∧ omegaBound n (d n) = z := by
+1604      simpa only [d,dif_pos hn] using (hex n hn).choose_spec
+1605    have hdpos (n : ℕ) (hn : n ∈ I) : 0 &lt; d n := by
+1606      by_contra! hn'
+1607      have hzero : d n = 0 := le_antisymm hn' (hd n hn).1.1
+1608      have eq := (hd n hn).2
+1609      rw [hzero,omegaBound_zero] at eq
+1610      linarith
+1611    let A := I.image d</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-common_logLoss_le_native"><h3><code>common_logLoss_le_native</code></h3><p class="muted">LearningDynamics.lean · line 1623</p><pre><code>1623  theorem common_logLoss_le_native {n C : ℕ} (hn : 2 ≤ n) (hnC : n ≤ C)
+1624      (q : Law n) (p : Law C) (a : Fin n) (t : Fin C) (hmatch : q.prob a = p.prob t) :
+1625      logLoss p t ≤ logLoss q a := by
+1626    unfold logLoss
+1627    rw [hmatch]
+1628    have h := Real.log_le_log (show 0 &lt; (n : ℝ) by positivity) (show (n : ℝ) ≤ (C : ℝ) by exact_mod_cast hnC)
+1629    exact div_le_div_of_nonneg_left (neg_nonneg.mpr (Real.log_nonpos (p.nonneg t) (p.le_one t)))
+1630      (log_card_pos hn) h</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-mixed_core_cutoff"><h3><code>mixed_core_cutoff</code></h3><p class="muted">LearningDynamics.lean · line 1648</p><pre><code>1648  theorem mixed_core_cutoff {C K : ℕ} (hC : 2 ≤ C) (hK : 0 &lt; K) {τ : ℝ}
+1649      (hτ : 0 &lt; τ) (hτ₁ : τ &lt; 1) :
+1650      ∃ δ &gt; 0, (∃ t ∈ Finset.Icc 2 C, omegaBound t δ = τ/(K : ℝ)) ∧
+1651      ∀ {m : ℕ} (hm : 0 &lt; m), m ≤ K → ∀ (p : Fin m → Law C) (t : Fin C),
+1652        (∀ i, 0 &lt; (p i).prob t) → ∀ e H : Fin m → ℝ,
+1653        (∀ i, logLoss (p i) t ≤ e i) →
+1654        (∀ i, H i = 0 ∨ ∃ n ∈ Finset.Icc 2 C, H i ≤ omegaBound n (e i)) →
+1655        (∑ i, e i) &lt; δ →
+1656        max (entropy (average hm p)) (∑ i, H i) &lt; τ := by
+1657    have hK₀ : 0 &lt; (K : ℝ) := by exact_mod_cast hK
+1658    have hK₁ : (1 : ℝ) ≤ K := by exact_mod_cast hK
+1659    have hz : 0 &lt; τ/(K : ℝ) := div_pos hτ hK₀
+1660    have hz₁ : τ/(K : ℝ) &lt; 1 := (div_lt_iff₀ hK₀).mpr (by linarith)
+1661    obtain ⟨δ,hδ,t,ht,hwt,hlow⟩ := mixed_inverse_cutoff_exists hC hz hz₁
+1662    refine ⟨δ,hδ,⟨t,ht,hwt⟩,?_⟩
+1663    intro m hm hmK p label hp e H hle hH he
+1664    have e0 (i : Fin m) : 0 ≤ e i := (logLoss_nonneg hC (p i) label).trans (hle i)</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article class="decl" id="lean-ensemble_core_mass_from_cutoff"><h3><code>ensemble_core_mass_from_cutoff</code></h3><p class="muted">LearningDynamics.lean · line 1817</p><pre><code>1817  theorem ensemble_core_mass_from_cutoff {X : Type*} [MeasurableSpace X] {C : ℕ}
+1818      (U : Ensemble (X := X) C) (μ : Measure X) (E : X → ℝ≥0∞) (hE : Measurable E)
+1819      (τ : ℝ) (δ : ℝ≥0∞) (hsmall : ∀ x, E x &lt; δ → x ∈ U.core τ) :
+1820      δ * μ (U.core τ)ᶜ ≤ ∫⁻ x, E x ∂μ := by
+1821    calc
+1822      _ ≤ δ * μ {x | δ ≤ E x} := by
+1823        gcongr
+1824        intro x hx
+1825        exact le_of_not_gt fun h =&gt; hx (hsmall x h)
+1826      _ ≤ _ := mul_meas_ge_le_lintegral hE δ</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-omegaBound_eq_supplement" class="decl"><h3><code>omegaBound_eq_supplement</code></h3><p class="muted">LearningDynamicsVerification.lean · lines 10–21</p><pre><code>0010  theorem omegaBound_eq_supplement {n : ℕ} (hn : 2 ≤ n) (s : ℝ) :
+0011      omegaBound n s = LearningDynamics312.omega (n : ℝ) s := by
+0012    have h : (0 : ℝ) &lt; n := by exact_mod_cast (show 0 &lt; n by omega)
+0013    have hc : ((n - 1 : ℤ) : ℝ) = (n : ℝ) - 1 := by push_cast; rfl
+0014    have hq : tailMass n s = LearningDynamics312.qTerm (n : ℝ) s := by
+0015      unfold tailMass LearningDynamics312.qTerm
+0016      rw [Real.rpow_def_of_pos h, mul_neg, neg_mul]
+0017    unfold omegaBound LearningDynamics312.omega
+0018    rw [← hq]
+0019    unfold Real.qaryEntropy Real.binEntropy Real.negMulLog
+0020    rw [hc, Real.log_inv, Real.log_inv]
+0021    ring</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article id="lean-omegaBound_small_loss" class="decl"><h3><code>omegaBound_small_loss</code></h3><p class="muted">LearningDynamicsVerification.lean · lines 24–27</p><pre><code>0024  theorem omegaBound_small_loss {n : ℕ} (hn : 2 ≤ n) :
+0025      (fun s =&gt; omegaBound n s - s * Real.log (1 / s)) =O[𝓝[&gt;] (0 : ℝ)] (fun s =&gt; s) := by
+0026    have h : (2 : ℝ) ≤ n := by exact_mod_cast hn
+0027    simpa only [omegaBound_eq_supplement hn] using LearningDynamics312.omega_small_loss h</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article id="lean-omega_small_loss" class="decl"><h3><code>omega_small_loss</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 738–848</p><pre><code>0738  theorem omega_small_loss {t : ℝ} (ht : 2 ≤ t) :
+0739      (fun s =&gt; omega t s - s * log (1 / s)) =O[𝓝[&gt;] (0 : ℝ)] (fun s =&gt; s) := by
+0740    let a := log t
+0741    have ha : 0 &lt; a := log_pos (by linarith)
+0742    have ht0 : 0 &lt; t := by linarith
+0743    let B := |log (a/2)| + |log a|
+0744    have hB : 0 ≤ B := add_nonneg (abs_nonneg _) (abs_nonneg _)
+0745    refine Asymptotics.isBigO_iff.mpr ⟨(a^2 + a * B + a + a * |log (t-1)|) / a, ?_⟩
+0746    have hd : 0 &lt; min (1 : ℝ) (1/a) := lt_min zero_lt_one (div_pos zero_lt_one ha)
+0747    have hup : ∀ᶠ s : ℝ in 𝓝[&gt;] (0 : ℝ), s &lt; min 1 (1/a) :=
+0748      nhdsWithin_le_nhds (Iio_mem_nhds hd)
+0749    have hlo : ∀ᶠ s : ℝ in 𝓝[&gt;] (0 : ℝ), 0 &lt; s := self_mem_nhdsWithin
+0750    filter_upwards [hup, hlo] with s hs hs0
+0751    have hs1 : s ≤ 1 := hs.le.trans (min_le_left _ _)
+0752    have has : a * s ≤ 1 := by
+0753      have hh := (le_div_iff₀ ha).mp (hs.le.trans (min_le_right _ _))
+0754      simpa [mul_comm] using hh
+0755    let w := a * s
+0756    have hw : 0 &lt; w := mul_pos ha hs0
+0757    have hw1 : w ≤ 1 := has
+0758    let q := qTerm t s
+0759    have hq_def : q = 1 - exp (-w) := by
+0760      unfold q qTerm w a
+0761      rw [min_eq_left hs1, rpow_def_of_pos ht0, mul_neg]
+0762    have hq_low : w/(1+w) ≤ q := by
+0763      have he : 1+w ≤ exp w := by simpa [add_comm] using add_one_le_exp w
+0764      have hi := (inv_le_inv₀ (exp_pos w) (show 0 &lt; 1+w by positivity)).2 he
+0765      rw [hq_def, exp_neg]
+0766      have hfrac : w / (1 + w) = 1 - (1 + w)⁻¹ := by field_simp; ring
+0767      rw [hfrac]
+0768      linarith
+0769    have hq_high : q ≤ w := by
+0770      rw [hq_def]
+0771      linarith [add_one_le_exp (-w)]
+0772    have hq0 : 0 &lt; q := (div_pos hw (by positivity)).trans_le hq_low
+0773    have hq1 : q &lt; 1 := by rw [hq_def]; linarith [exp_pos (-w)]
+0774    have herr : |q - w| ≤ w^2 := by
+0775      rw [abs_of_nonpos (sub_nonpos.mpr hq_high)]
+0776      have hfrac : w * w - (w - w / (1+w)) ≥ 0 := by
+0777        have h : w - w / (1+w) = w^2/(1+w) := by field_simp; ring
+0778        rw [h]
+0779        have hle : w^2 / (1+w) ≤ w^2 / 1 :=
+0780          div_le_div_of_nonneg_left (sq_nonneg w) zero_lt_one (by linarith)
+0781        nlinarith
+0782      linarith
+0783    have hhalf : w/2 ≤ q := (div_le_div_of_nonneg_left hw.le (by positivity) (by linarith)).trans hq_low
+0784    have hqa : a/2 ≤ q/s := by
+0785      apply (le_div_iff₀ hs0).2
+0786      dsimp [w] at hhalf
+0787      nlinarith only [hhalf]
+0788    have hqb : q/s ≤ a := (div_le_iff₀ hs0).2 hq_high
+0789    have habs : |log (q/s)| ≤ B := by
+0790      have hl := log_le_log (half_pos ha) hqa
+0791      have hr := log_le_log (div_pos hq0 hs0) hqb
+0792      apply abs_le.mpr
+0793      constructor
+0794      · linarith [neg_abs_le (log (a/2)), abs_nonneg (log a)]
+0795      · linarith [le_abs_self (log a), abs_nonneg (log (a/2))]
+0796    have hdlog : log q = log s + log (q/s) := by
+0797      rw [log_div hq0.ne' hs0.ne']
+0798      ring
+0799    have h1 : |(q - w) * log s| ≤ a^2 * s := by
+0800      rw [abs_mul]
+0801      calc
+0802        |q - w| * |log s| ≤ w^2 * |log s| :=
+0803          mul_le_mul_of_nonneg_right herr (abs_nonneg _)
+0804        _ = a^2 * s * (s * |log s|) := by unfold w; ring
+0805        _ ≤ a^2 * s * 1 := by
+0806          apply mul_le_mul_of_nonneg_left _ (mul_nonneg (sq_nonneg _) hs0.le)
+0807          have hlog := log_nonpos hs0.le hs1
+0808          rw [abs_of_nonpos hlog]
+0809          have hh := term_le_one_sub hs0
+0810          unfold negMulLog at hh
+0811          nlinarith
+0812        _ = _ := mul_one _
+0813    have h2 : |q * log (q/s)| ≤ a * B * s := by
+0814      rw [abs_mul, abs_of_pos hq0]
+0815      calc
+0816        q * |log (q/s)| ≤ w * B := mul_le_mul hq_high habs (abs_nonneg _) hw.le
+0817        _ = _ := by unfold w; ring
+0818    have h3 : |negMulLog (1-q)| ≤ a*s := by
+0819      rw [abs_of_nonneg (negMulLog_nonneg (sub_nonneg.mpr hq1.le) (by linarith))]
+0820      have hl := term_le_one_sub (sub_pos.mpr hq1)
+0821      linarith
+0822    have h4 : |q * log (t-1)| ≤ a * |log (t-1)| * s := by
+0823      rw [abs_mul, abs_of_pos hq0]
+0824      calc
+0825        q * |log (t-1)| ≤ w * |log (t-1)| := mul_le_mul_of_nonneg_right hq_high (abs_nonneg _)
+0826        _ = _ := by unfold w; ring
+0827    have heq : (omega t s - s * log (1 / s)) * a =
+0828        -((q - w) * log s) - q * log (q/s) + negMulLog (1-q) + q * log (t-1) := by
+0829      unfold omega
+0830      change ((negMulLog q + negMulLog (1-q) + q*log (t-1))/a - s*log (1/s)) * a = _
+0831      rw [one_div, log_inv, sub_mul, div_mul_cancel₀ _ ha.ne', negMulLog, hdlog]
+0832      unfold w
+0833      ring
+0834    simp only [Real.norm_eq_abs, abs_of_pos hs0]
+0835    rw [div_mul_eq_mul_div]
+0836    rw [show |omega t s - s * log (1/s)| = |(omega t s - s * log (1/s))*a| / a by
+0837      rw [abs_mul, abs_of_pos ha, mul_div_cancel_right₀ _ ha.ne']]
+0838    apply div_le_div_of_nonneg_right _ ha.le
+0839    rw [heq]
+0840    calc
+0841      |-((q - w) * log s) - q * log (q/s) + negMulLog (1-q) + q * log (t-1)| ≤
+0842          |(q - w) * log s| + |q * log (q/s)| + |negMulLog (1-q)| + |q * log (t-1)| := by
+0843        have ha1 := abs_add_le (-((q-w)*log s) - q*log (q/s) + negMulLog (1-q)) (q*log (t-1))
+0844        have ha2 := abs_add_le (-((q-w)*log s) - q*log (q/s)) (negMulLog (1-q))
+0845        have ha3 := abs_sub (-((q-w)*log s)) (q*log (q/s))
+0846        rw [abs_neg] at ha3
+0847        exact ha1.trans (add_le_add_right (ha2.trans (add_le_add_right ha3 _)) _)
+0848      _ ≤ (a^2 + a * B + a + a * |log (t-1)|) * s := by linarith</code></pre><small>Back to <a href="#paper-2-7">Proposition 2.7</a></small></article><article id="lean-rjs" class="decl"><h3><code>rjs</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 654–656</p><pre><code>0654  noncomputable def rjs {C : ℕ} (Y Z : Batch C) : ℝ :=
+0655    (∑ j ∈ Y.active, ∑ k ∈ Z.active, Y.w * Z.w * cross (Z.head k).prob (Y.head j).prob) -
+0656      cross Z.mean Y.mean</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article id="lean-rjsExtended" class="decl"><h3><code>rjsExtended</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 659–663</p><pre><code>0659  noncomputable def rjsExtended {C : ℕ} (Y Z : Batch C) : Option ℝ≥0∞ :=
+0660    let avg := (∑ j ∈ Y.active, ∑ k ∈ Z.active,
+0661      ENNReal.ofReal (Y.w * Z.w) * extendedCross (Z.head k).prob (Y.head j).prob)
+0662    let ref := extendedCross Z.mean Y.mean
+0663    if avg = ⊤ ∧ ref = ⊤ then none else some (avg - ref)</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article id="lean-rjs_nonneg" class="decl"><h3><code>rjs_nonneg</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 694–716</p><pre><code>0694  theorem rjs_nonneg {C : ℕ} (hc : 1 &lt; C) (Y Z : Batch C) (hY : Y.active.Nonempty)
+0695      (hfin : ∀ a : Fin C, 0 &lt; Z.mean a → ∀ j ∈ Y.active, 0 &lt; (Y.head j).prob a) :
+0696      0 ≤ rjs Y Z := by
+0697    unfold rjs
+0698    rw [cross_expansion]
+0699    apply sub_nonneg.mpr
+0700    unfold cross
+0701    apply div_le_div_of_nonneg_right _ (log_nonneg (by exact_mod_cast hc.le))
+0702    apply Finset.sum_le_sum
+0703    intro a _
+0704    by_cases hz : Z.mean a = 0
+0705    · simp [hz]
+0706    · have hz' : 0 ≤ Z.mean a :=
+0707        Finset.sum_nonneg fun k _ =&gt; mul_nonneg Z.w_nonneg ((Z.head k).nonneg a)
+0708      have hj := strictConcaveOn_log_Ioi.concaveOn.le_map_sum (t := Y.active)
+0709        (w := fun _ =&gt; Y.w) (p := fun j =&gt; (Y.head j).prob a)
+0710        (fun _ _ =&gt; Y.w_nonneg) (Y.sum_w hY)
+0711        (fun j h =&gt; hfin a (lt_of_le_of_ne hz' (Ne.symm hz)) j h)
+0712      have hh : -log (Y.mean a) ≤ ∑ j ∈ Y.active, Y.w * -log ((Y.head j).prob a) := by
+0713        simp only [smul_eq_mul, ← Batch.mean.eq_1] at hj
+0714        simp only [mul_neg, Finset.sum_neg_distrib]
+0715        exact neg_le_neg hj
+0716      simpa only [neg_mul, mul_neg] using mul_le_mul_of_nonneg_left hh hz'</code></pre><small>Back to <a href="#paper-3-2">Definition 3.2</a></small></article><article id="lean-Batch-zero_uncertainty_imp_zero_js" class="decl"><h3><code>Batch.zero_uncertainty_imp_zero_js</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 360–386</p><pre><code>0360  lemma Batch.zero_uncertainty_imp_zero_js {C} (b : Batch C) (a : Fin C)
+0361      (hf : b.totalLoss a &lt; ⊤) (hu : b.uncertainty = 0) : b.disagreement = 0 := by
+0362    have hn : b.active.Nonempty := by
+0363      by_contra h
+0364      simp [Batch.uncertainty, h] at hu
+0365    have hs : ∑ i ∈ b.active, (b.head i).native = 0 := by
+0366      have hp : 0 ≤ ∑ i ∈ b.active, (b.head i).native :=
+0367        Finset.sum_nonneg fun i _ =&gt; (b.head i).native_nonneg
+0368      have hh := ENNReal.ofReal_eq_zero.mp (by simpa [Batch.uncertainty, hn] using hu :
+0369        ENNReal.ofReal (∑ i ∈ b.active, (b.head i).native) = 0)
+0370      linarith
+0371    have hs' : ∀ i ∈ b.active, (b.head i).prob = atom a := by
+0372      intro i hi
+0373      apply (b.head i).atom_of_zero_native_of_finite a
+0374      · have hle : (b.head i).native ≤ ∑ j ∈ b.active, (b.head j).native :=
+0375          Finset.single_le_sum (fun j _ =&gt; (b.head j).native_nonneg) hi
+0376        linarith [(b.head i).native_nonneg]
+0377      · have hle : (b.head i).loss a ≤ ∑ j ∈ b.active, (b.head j).loss a :=
+0378          Finset.single_le_sum (f := fun j =&gt; (b.head j).loss a) (fun _ _ =&gt; zero_le _) hi
+0379        exact hle.trans_lt (by simpa [Batch.totalLoss, hn] using hf)
+0380    have hm : b.mean = atom a := by
+0381      funext z
+0382      unfold Batch.mean
+0383      rw [Finset.sum_congr rfl (fun i hi =&gt; by rw [hs' i hi]), ← Finset.sum_mul, b.sum_w hn, one_mul]
+0384    have hz : ∑ i ∈ b.active, b.w * raw (b.head i).prob = 0 :=
+0385      Finset.sum_eq_zero fun i hi =&gt; by rw [hs' i hi, raw_atom, mul_zero]
+0386    simp [Batch.disagreement, hn, hm, hz, raw_atom]</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article id="lean-synchronized_subsequence" class="decl"><h3><code>synchronized_subsequence</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 29–74</p><pre><code>0029  theorem synchronized_subsequence (H J : ℕ → ℝ≥0∞)
+0030      (hH : Tendsto H atTop (𝓝 0)) (hJ : Tendsto J atTop (𝓝 0))
+0031      (hzero : ∀ᶠ n in atTop, H n = 0 → J n = 0) :
+0032      ∃ σ : ℕ → ℕ, StrictMono σ ∧ Antitone (H ∘ σ) ∧ Antitone (J ∘ σ) ∧
+0033        Tendsto (H ∘ σ) atTop (𝓝 0) ∧ Tendsto (J ∘ σ) atTop (𝓝 0) := by
+0034    have h : ∃ σ : ℕ → ℕ, StrictMono σ ∧ Antitone (H ∘ σ) ∧ Antitone (J ∘ σ) := by
+0035      have eventually_lt (f : ℕ → ℝ≥0∞) (hf : Tendsto f atTop (𝓝 0))
+0036          (a : ℝ≥0∞) (ha : 0 &lt; a) : ∀ᶠ n in atTop, f n &lt; a :=
+0037        (tendsto_order.mp hf).2 a ha
+0038      rcases eventually_atTop.mp hzero with ⟨N, hN⟩
+0039      by_cases hH0 : ∀ n, ∃ m, n ≤ m ∧ H m = 0
+0040      · apply syncOn H J {n | N ≤ n ∧ H n = 0}
+0041        · exact hH0 N
+0042        · intro n hn
+0043          obtain ⟨m, hnm, hm⟩ := hH0 (n+1)
+0044          have hNm : N ≤ m := hn.1.trans (Nat.le_trans (Nat.le_succ n) hnm)
+0045          exact ⟨m, ⟨hNm, hm⟩, hnm, le_of_eq (hm.trans hn.2.symm),
+0046            le_of_eq ((hN m hNm hm).trans (hN n hn.1 hn.2).symm)⟩
+0047      · push_neg at hH0
+0048        obtain ⟨NH, hNH⟩ := hH0
+0049        by_cases hJ0 : ∀ n, ∃ m, n ≤ m ∧ J m = 0
+0050        · apply syncOn H J {n | NH ≤ n ∧ J n = 0}
+0051          · exact hJ0 NH
+0052          · intro n hn
+0053            have hpos : 0 &lt; H n := bot_lt_iff_ne_bot.mpr (hNH n hn.1)
+0054            obtain ⟨Q,hQ⟩ := eventually_atTop.mp (eventually_lt H hH (H n) hpos)
+0055            obtain ⟨m,hm,hm0⟩ := hJ0 (max (n+1) Q)
+0056            have hn' : n+1 ≤ m := (le_max_left _ _).trans hm
+0057            exact ⟨m, ⟨hn.1.trans (Nat.le_trans (Nat.le_succ n) hn'), hm0⟩, hn',
+0058              (hQ m ((le_max_right _ _).trans hm)).le, le_of_eq (hm0.trans hn.2.symm)⟩
+0059        · push_neg at hJ0
+0060          obtain ⟨NJ, hNJ⟩ := hJ0
+0061          apply syncOn H J {n | max NH NJ ≤ n}
+0062          · exact ⟨max NH NJ, show max NH NJ ≤ max NH NJ from le_rfl⟩
+0063          · intro n hn
+0064            have hpos : 0 &lt; H n := bot_lt_iff_ne_bot.mpr (hNH n ((le_max_left _ _).trans hn))
+0065            have jpos : 0 &lt; J n := bot_lt_iff_ne_bot.mpr (hNJ n ((le_max_right _ _).trans hn))
+0066            obtain ⟨Q, hQ⟩ := eventually_atTop.mp
+0067              ((eventually_lt H hH (H n) hpos).and (eventually_lt J hJ (J n) jpos))
+0068            let m := max (n+1) Q
+0069            have hn' : n+1 ≤ m := le_max_left _ _
+0070            have hq : Q ≤ m := le_max_right _ _
+0071            exact ⟨m, hn.trans (Nat.le_trans (Nat.le_succ n) hn'), hn',
+0072              (hQ m hq).1.le, (hQ m hq).2.le⟩
+0073    obtain ⟨σ,hσ,hHa,hJa⟩ := h
+0074    exact ⟨σ,hσ,hHa,hJa,hH.comp hσ.tendsto_atTop,hJ.comp hσ.tendsto_atTop⟩</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article id="lean-mixed_label_law" class="decl"><h3><code>mixed_label_law</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 525–556</p><pre><code>0525  theorem mixed_label_law {X : Type*} [MeasurableSpace X]
+0526      (μ : Measure X) [IsFiniteMeasure μ] {C K : ℕ} (hc : 1 &lt; C)
+0527      (truth : X → Fin C) (U : ℕ → X → Batch C)
+0528      (hK : ∀ n x, (U n x).active.card ≤ K)
+0529      (hmL : ∀ n, AEMeasurable (fun x =&gt; (U n x).totalLoss (truth x)) μ)
+0530      (hmH : ∀ n, AEMeasurable (fun x =&gt; (U n x).uncertainty) μ)
+0531      (hmJ : ∀ n, AEMeasurable (fun x =&gt; (U n x).disagreement) μ)
+0532      (hsuccess : Tendsto (fun n =&gt; ∫⁻ x, (U n x).totalLoss (truth x) ∂μ) atTop (𝓝 0)) :
+0533      let H := fun n =&gt; ∫⁻ x, (U n x).uncertainty ∂μ
+0534      let J := fun n =&gt; ∫⁻ x, (U n x).disagreement ∂μ
+0535      Tendsto H atTop (𝓝 0) ∧ Tendsto J atTop (𝓝 0) ∧
+0536        ∃ σ : ℕ → ℕ, StrictMono σ ∧ Antitone (H ∘ σ) ∧ Antitone (J ∘ σ) ∧
+0537          Tendsto (H ∘ σ) atTop (𝓝 0) ∧ Tendsto (J ∘ σ) atTop (𝓝 0) := by
+0538    intro H J
+0539    let L := fun n x =&gt; (U n x).totalLoss (truth x)
+0540    have hH : Tendsto H atTop (𝓝 0) := by
+0541      apply tends_zero_of_affine_bound μ (fun n x =&gt; (U n x).uncertainty) L hsuccess
+0542      intro ε he
+0543      obtain ⟨B,hB,hb⟩ := affine_bound C K hc ε he
+0544      exact ⟨B,hB,fun n x =&gt; (hb (U n x) (truth x) (hK n x)).1⟩
+0545    have hJ : Tendsto J atTop (𝓝 0) := by
+0546      apply tends_zero_of_affine_bound μ (fun n x =&gt; (U n x).disagreement) L hsuccess
+0547      intro ε he
+0548      obtain ⟨B,hB,hb⟩ := affine_bound C K hc ε he
+0549      exact ⟨B,hB,fun n x =&gt; (hb (U n x) (truth x) (hK n x)).2⟩
+0550    have hz : ∀ᶠ n in atTop, H n = 0 → J n = 0 := by
+0551      filter_upwards [(tendsto_order.mp hsuccess).2 ⊤ ENNReal.zero_lt_top] with n hn hh
+0552      apply (lintegral_eq_zero_iff' (hmJ n)).2
+0553      filter_upwards [ae_lt_top' (hmL n) hn.ne, (lintegral_eq_zero_iff' (hmH n)).mp hh]
+0554        with x hx hHx
+0555      exact (U n x).zero_uncertainty_imp_zero_js (truth x) hx hHx
+0556    exact ⟨hH,hJ,synchronized_subsequence H J hH hJ hz⟩</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article id="lean-learning_subprocess" class="decl"><h3><code>learning_subprocess</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 901–920</p><pre><code>0901  theorem learning_subprocess {X : Type*} [MeasurableSpace X]
+0902      (μ : Measure X) [IsFiniteMeasure μ] {C K : ℕ} (hc : 1 &lt; C)
+0903      (truth : X → Fin C) (U : ℕ → X → Batch C)
+0904      (hK : ∀ n x, (U n x).active.card ≤ K)
+0905      (hmL : ∀ n, AEMeasurable (fun x =&gt; (U n x).totalLoss (truth x)) μ)
+0906      (hmH : ∀ n, AEMeasurable (fun x =&gt; (U n x).uncertainty) μ)
+0907      (hmJ : ∀ n, AEMeasurable (fun x =&gt; (U n x).disagreement) μ)
+0908      (hsuccess : Tendsto (fun n =&gt; ∫⁻ x, (U n x).totalLoss (truth x) ∂μ) atTop (𝓝 0))
+0909      (hdecr : StrictAnti (fun n =&gt; ∫⁻ x, (U n x).totalLoss (truth x) ∂μ))
+0910      (hgrow : Monotone (fun n =&gt; {x | (U n x).active.Nonempty})) :
+0911      let H := fun n =&gt; ∫⁻ x, (U n x).uncertainty ∂μ
+0912      let J := fun n =&gt; ∫⁻ x, (U n x).disagreement ∂μ
+0913      ∃ σ : ℕ → ℕ, StrictMono σ ∧ Antitone (H ∘ σ) ∧ Antitone (J ∘ σ) ∧
+0914        Tendsto (H ∘ σ) atTop (𝓝 0) ∧ Tendsto (J ∘ σ) atTop (𝓝 0) ∧
+0915        StrictAnti (fun n =&gt; ∫⁻ x, (U (σ n) x).totalLoss (truth x) ∂μ) ∧
+0916        Monotone (fun n =&gt; {x | (U (σ n) x).active.Nonempty}) := by
+0917    intro H J
+0918    obtain ⟨_, _, σ, hs, ha, hj, ht, ht'⟩ :=
+0919      mixed_label_law μ hc truth U hK hmL hmH hmJ hsuccess
+0920    exact ⟨σ, hs, ha, hj, ht, ht', hdecr.comp_strictMono hs, hgrow.comp hs.monotone⟩</code></pre><small>Back to <a href="#paper-3-12">Theorem 3.12</a></small></article><article id="lean-core_first_bound" class="decl"><h3><code>core_first_bound</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 603–613</p><pre><code>0603  theorem core_first_bound {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0604      {C : ℕ} (hc : 1 &lt; C) (U : X → Batch C) {p : ℝ≥0∞} (hp : p ≠ 0) (hpt : p ≠ ⊤)
+0605      (hM : AEMeasurable (fun x =&gt; (U x).meanEntropy) μ)
+0606      (hH : AEMeasurable (fun x =&gt; (U x).uncertainty) μ)
+0607      (hJ : AEMeasurable (fun x =&gt; (U x).disagreement) μ) :
+0608      μ {x | p ≤ max (U x).meanEntropy (U x).uncertainty} ≤
+0609        ((∫⁻ x, (U x).disagreement ∂μ) + (∫⁻ x, (U x).uncertainty ∂μ)) / p := by
+0610    apply (meas_ge_le_lintegral_div (hM.max hH) hp hpt).trans
+0611    apply ENNReal.div_le_div_right
+0612    rw [← lintegral_add_left' hJ]
+0613    exact lintegral_mono fun x =&gt; (U x).core_score_bound hc</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-core_loss_bound" class="decl"><h3><code>core_loss_bound</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 617–635</p><pre><code>0617  theorem core_loss_bound {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0618      {C K : ℕ} (hc : 1 &lt; C) {p : ℝ} (hp : 0 &lt; p) :
+0619      ∃ δ : ℝ, δ &gt; 0 ∧ δ ≤ 1 ∧ ∀ (truth : X → Fin C) (U : X → Batch C),
+0620        (∀ x, (U x).active.card ≤ K) →
+0621        AEMeasurable (fun x =&gt; (U x).totalLoss (truth x)) μ →
+0622        μ {x | ENNReal.ofReal p ≤ max (U x).meanEntropy (U x).uncertainty} ≤
+0623          (∫⁻ x, (U x).totalLoss (truth x) ∂μ) / ENNReal.ofReal δ := by
+0624    obtain ⟨δ,hδ,hδ1,hsmall⟩ := jointly_small C K hc (half_pos hp)
+0625    refine ⟨δ,hδ,hδ1,fun truth U hK hm =&gt; ?_⟩
+0626    apply le_trans _ (meas_ge_le_lintegral_div hm (ENNReal.ofReal_pos.mpr hδ).ne' ENNReal.ofReal_ne_top)
+0627    apply measure_mono
+0628    intro x hx
+0629    change ENNReal.ofReal δ ≤ (U x).totalLoss (truth x)
+0630    apply le_of_not_gt
+0631    intro hl
+0632    have hh := hsmall (U x) (truth x) (hK x) hl
+0633    have hlt : ENNReal.ofReal (p / 2) &lt; ENNReal.ofReal p :=
+0634      (ENNReal.ofReal_lt_ofReal_iff hp).2 (half_lt_self hp)
+0635    exact not_lt_of_ge (show ENNReal.ofReal p ≤ _ from hx) ((max_le hh.2.2 hh.1).trans_lt hlt)</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-core_expansion" class="decl"><h3><code>core_expansion</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 923–937</p><pre><code>0923  theorem core_expansion {X : Type*} [MeasurableSpace X]
+0924      (μ : Measure X) {C K : ℕ} (hc : 1 &lt; C) {p : ℝ} (hp : 0 &lt; p)
+0925      (truth : X → Fin C) (U : ℕ → X → Batch C) (hK : ∀ n x, (U n x).active.card ≤ K)
+0926      (hmL : ∀ n, AEMeasurable (fun x =&gt; (U n x).totalLoss (truth x)) μ)
+0927      (hsuccess : Tendsto (fun n =&gt; ∫⁻ x, (U n x).totalLoss (truth x) ∂μ) atTop (𝓝 0)) :
+0928      Tendsto (fun n =&gt; μ {x | ENNReal.ofReal p ≤ max (U n x).meanEntropy (U n x).uncertainty})
+0929        atTop (𝓝 0) := by
+0930    obtain ⟨δ,hδ,_,hb⟩ := core_loss_bound (K := K) μ hc hp
+0931    have ht : Tendsto (fun n =&gt; (∫⁻ x, (U n x).totalLoss (truth x) ∂μ) / ENNReal.ofReal δ)
+0932        atTop (𝓝 0) := by
+0933      have h := (ENNReal.continuous_div_const (ENNReal.ofReal δ) (ENNReal.ofReal_pos.mpr hδ).ne').continuousAt
+0934        (x := (0 : ℝ≥0∞))
+0935      simpa using h.tendsto.comp hsuccess
+0936    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
+0937      (fun n =&gt; zero_le _) (fun n =&gt; hb truth (U n) (hK n) (hmL n))</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-conditional_ratio_error" class="decl"><h3><code>conditional_ratio_error</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 858–877</p><pre><code>0858  theorem conditional_ratio_error {a ah c ch ε κ : ℝ}
+0859      (hc : 0 &lt; c) (ha : 0 ≤ a) (hac : a ≤ c)
+0860      (hκ : 0 &lt; κ) (hcov : κ ≤ ch)
+0861      (hA : |ah - a| ≤ ε) (hC : |ch - c| ≤ ε) :
+0862      |a / c - ah / ch| ≤ 2 * ε / κ := by
+0863    have hch : 0 &lt; ch := hκ.trans_le hcov
+0864    have he : 0 ≤ ε := (abs_nonneg _).trans hA
+0865    have hin : 0 ≤ a/c := div_nonneg ha hc.le
+0866    have hil : a/c ≤ 1 := (div_le_one hc).2 hac
+0867    have hid : a/c - ah/ch = ((a/c) * (ch-c) + (a-ah))/ch := by
+0868      field_simp
+0869      ring
+0870    rw [hid, abs_div, abs_of_pos hch]
+0871    have hca := mul_le_mul hil hC (abs_nonneg _) zero_le_one
+0872    have hha : |a - ah| ≤ ε := by rwa [abs_sub_comm]
+0873    have hnum := abs_add_le (a/c * (ch-c)) (a-ah)
+0874    rw [abs_mul, abs_of_nonneg hin] at hnum
+0875    have hf : |a/c * (ch-c) + (a-ah)| ≤ 2*ε := by linarith
+0876    exact (div_le_div_of_nonneg_right hf hch.le).trans
+0877      (div_le_div_of_nonneg_left (by positivity) hκ hcov)</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-conditional_almost_sure_rate" class="decl"><h3><code>conditional_almost_sure_rate</code></h3><p class="muted">LearningDynamicsSupplement.lean · lines 881–890</p><pre><code>0881  theorem conditional_almost_sure_rate {Ω : Type*} [MeasurableSpace Ω]
+0882      (μ : Measure Ω) (bad : ℕ → Set Ω) (err : Ω → ℕ → ℝ) (r : ℕ → ℝ)
+0883      {constant : ℝ} (hr : ∀ n, 0 ≤ r n)
+0884      (hbad : (∑' n, μ (bad n)) ≠ ⊤)
+0885      (hbound : ∀ n ω, ω ∉ bad n → |err ω n| ≤ constant * r n) :
+0886      ∀ᵐ ω ∂μ, (err ω) =O[atTop] r := by
+0887    filter_upwards [MeasureTheory.ae_eventually_notMem hbad] with ω hw
+0888    refine Asymptotics.isBigO_iff.mpr ⟨constant, ?_⟩
+0889    filter_upwards [hw] with n hn
+0890    simpa [Real.norm_eq_abs, abs_of_nonneg (hr n)] using hbound n ω hn</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-dkw_massart" class="decl"><h3><code>dkw_massart</code></h3><p class="muted">SharpDKW.lean · lines 54–102 · sharp DKW supplement</p><p>Sharp two-sided concentration for an arbitrary real law, with atoms allowed.</p><pre><code>0054  theorem dkw_massart {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+0055      [IsProbabilityMeasure μ] (ν : Measure ℝ) [IsProbabilityMeasure ν]
+0056      {n : ℕ} (hn : 0 &lt; n) (X : Fin n → Ω → ℝ)
+0057      (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X μ)
+0058      (hLaw : ∀ i, μ.map (X i) = ν) {ε : ℝ} (he : 0 ≤ ε) :
+0059      μ {ω | ∃ t : ℝ, ε &lt; |empiricalCDF (fun i =&gt; X i ω) t - cdf ν t|} ≤
+0060        ENNReal.ofReal (2*Real.exp (-2*(n:ℝ)*ε^2)) := by
+0061    let ρ := (volume : Measure ℝ).restrict (Ioo 0 1)
+0062    haveI : IsProbabilityMeasure ρ := ⟨by simp [ρ,Real.volume_Ioo]⟩
+0063    let R : Measure (Fin n → ℝ) := Measure.pi (fun _ =&gt; ρ)
+0064    let U (i : Fin n) (x : Fin n → ℝ) := x i
+0065    have vm : ∀ i, Measurable (U i) := measurable_pi_apply
+0066    have vi : iIndepFun U R := iIndepFun_pi (X := fun _ =&gt; id) (fun _ =&gt; aemeasurable_id)
+0067    have vmap (i : Fin n) : R.map (U i) = ρ :=
+0068      (measurePreserving_eval (fun _ : Fin n =&gt; ρ) i).map_eq
+0069    have vUnit (i : Fin n) : ∀ᵐ x ∂R, U i x ∈ Ioo (0:ℝ) 1 := by
+0070      apply (ae_map_iff (vm i).aemeasurable measurableSet_Ioo).mp
+0071      rw [vmap i]
+0072      exact ae_restrict_mem measurableSet_Ioo
+0073    have vLT (i : Fin n) (t : ℝ) (ht : t ∈ Ioo (0:ℝ) 1) :
+0074        R {x | U i x &lt; t} = ENNReal.ofReal t := by
+0075      change R ((U i) ⁻¹' Iio t) = _
+0076      rw [← Measure.map_apply (vm i) measurableSet_Iio, vmap]
+0077      unfold ρ
+0078      rw [Measure.restrict_apply measurableSet_Iio]
+0079      have hset : Iio t ∩ Ioo 0 1 = Ioo 0 t := by
+0080        ext x
+0081        exact ⟨fun h =&gt; ⟨h.2.1,h.1⟩,fun h =&gt; ⟨h.2,h.1,h.2.trans ht.2⟩⟩
+0082      rw [hset,Real.volume_Ioo,sub_zero]
+0083    have vLE (i : Fin n) (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+0084        R {x | U i x ≤ t} = ENNReal.ofReal t := by
+0085      change R ((U i) ⁻¹' Iic t) = _
+0086      rw [← Measure.map_apply (vm i) measurableSet_Iic, vmap]
+0087      rcases eq_or_lt_of_le ht.2 with rfl | ht1
+0088      · unfold ρ
+0089        rw [Measure.restrict_apply measurableSet_Iic]
+0090        have hset : Iic (1:ℝ) ∩ Ioo 0 1 = Ioo 0 1 := by
+0091          ext x
+0092          exact ⟨And.right,fun h =&gt; ⟨h.2.le,h⟩⟩
+0093        rw [hset,Real.volume_Ioo,sub_zero]
+0094      · unfold ρ
+0095        rw [Measure.restrict_apply measurableSet_Iic]
+0096        have hset : Iic t ∩ Ioo 0 1 = Ioc 0 t := by
+0097          ext x
+0098          exact ⟨fun h =&gt; ⟨h.2.1,h.1⟩,fun h =&gt; ⟨h.2,h.1,h.2.trans_lt ht1⟩⟩
+0099        rw [hset,Real.volume_Ioc,sub_zero]
+0100    exact dkw_of_uniform_reference μ R ν X U ε hm vm hi vi hLaw vUnit vLE
+0101      (sharp_uniform_dkw R hn U vm vi (fun i =&gt; (vUnit i).mono (fun _ h =&gt; Ioo_subset_Icc_self h))
+0102        vLT vLE he)</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-joint_score_dkw" class="decl"><h3><code>joint_score_dkw</code></h3><p class="muted">SharpDKW.lean · lines 113–136 · sharp DKW supplement</p><p>Two score sequences on the same i.i.d. sample: exact confidence budget for Proposition 3.19.</p><pre><code>0113  theorem joint_score_dkw {Ω Z : Type*} [MeasurableSpace Ω] [MeasurableSpace Z]
+0114      (μ : Measure Ω) [IsProbabilityMeasure μ] (ν : Measure Z) [IsProbabilityMeasure ν]
+0115      {n : ℕ} (hn : 0 &lt; n) (X : Fin n → Ω → Z)
+0116      (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X μ) (hLaw : ∀ i, μ.map (X i) = ν)
+0117      (score masked : Z → ℝ) (hs : Measurable score) (ht : Measurable masked)
+0118      {δ : ℝ} (hd0 : 0 &lt; δ) (hd1 : δ &lt; 1) :
+0119      let ε := Real.sqrt (Real.log (4 / δ) / (2 * n))
+0120      let A : Set Ω := {ω | ∃ t : ℝ, ε &lt;
+0121        |empiricalCDF (fun i =&gt; score (X i ω)) t - cdf (ν.map score) t|}
+0122      let B : Set Ω := {ω | ∃ t : ℝ, ε &lt;
+0123        |empiricalCDF (fun i =&gt; masked (X i ω)) t - cdf (ν.map masked) t|}
+0124      μ (A ∪ B) ≤ ENNReal.ofReal δ := by
+0125    let ε := Real.sqrt (Real.log (4 / δ) / (2 * n))
+0126    have hh (g : Z → ℝ) (hg : Measurable g) :
+0127        μ {ω | ∃ t : ℝ, ε &lt;
+0128          |empiricalCDF (fun i =&gt; g (X i ω)) t - cdf (ν.map g) t|} ≤
+0129            ENNReal.ofReal (2*Real.exp (-2*(n:ℝ)*ε^2)) := by
+0130      haveI := Measure.isProbabilityMeasure_map hg.aemeasurable (μ := ν)
+0131      exact dkw_massart μ (ν.map g) hn (fun i =&gt; g ∘ X i)
+0132        (fun i =&gt; hg.comp (hm i)) (hi.comp (fun _ =&gt; g) (fun _ =&gt; hg))
+0133        (fun i =&gt; by rw [← Measure.map_map hg (hm i),hLaw]) (Real.sqrt_nonneg _)
+0134    exact joint_failure_bound_of_dkw hn μ hd0 hd1
+0135      (fun ω i =&gt; score (X i ω)) (fun ω i =&gt; masked (X i ω)) (ν.map score) (ν.map masked)
+0136      (hh score hs) (hh masked ht)</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-sharp_uniform_count_crossing" class="decl"><h3><code>sharp_uniform_count_crossing</code></h3><p class="muted">SharpUniform.lean · lines 9–105 · sharp DKW supplement</p><p>Sharp one-sided bound for the finite uniform crossing event.</p><pre><code>0009  theorem sharp_uniform_count_crossing {Ω : Type*} [MeasurableSpace Ω]
+0010      (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 &lt; n)
+0011      (U : Fin n → Ω → ℝ) (hm : ∀ i, Measurable (U i)) (hi : iIndepFun U μ)
+0012      (h0 : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ U i ω)
+0013      (hu : ∀ i t, t ∈ Ioo (0 : ℝ) 1 → μ {ω | U i ω &lt; t} = ENNReal.ofReal t)
+0014      {ε : ℝ} (he : 0 ≤ ε) :
+0015      μ (CountCrossing (fun ω i =&gt; U i ω) ε) ≤ ENNReal.ofReal (Real.exp (-2*(n : ℝ)*ε^2)) := by
+0016    by_cases hε0 : ε = 0
+0017    · simpa [hε0] using (measure_mono (μ := μ) (subset_univ (CountCrossing (fun ω i =&gt; U i ω) ε)))
+0018    by_cases he1 : ε &lt; 1
+0019    swap
+0020    · have hz : μ (CountCrossing (fun ω i =&gt; U i ω) ε) ≤ μ (∅ : Set Ω) := by
+0021        apply measure_mono_ae
+0022        filter_upwards [ae_all_iff.2 h0] with ω hω hw
+0023        rcases hw with ⟨k,hk,hc⟩
+0024        have hk' := Finset.mem_Icc.mp hk
+0025        have hkn : (k : ℝ) ≤ n := by exact_mod_cast hk'.2
+0026        have hq : (k : ℝ)/(n : ℝ)-ε ≤ 0 := by
+0027          have hh := (div_le_one (by exact_mod_cast hn : (0:ℝ)&lt;n)).2 hkn
+0028          linarith
+0029        have hz' : countLT (fun i =&gt; U i ω) ((k : ℝ)/(n : ℝ)-ε) = 0 := by
+0030          unfold countLT
+0031          rw [Finset.filter_false_of_mem]
+0032          · simp
+0033          · intro i _
+0034            exact not_lt_of_ge (hq.trans (hω i))
+0035        rw [hz'] at hc
+0036        omega
+0037      rw [measure_empty] at hz
+0038      exact hz.trans (zero_le _)
+0039    have he' : 0 &lt; ε := lt_of_le_of_ne he (Ne.symm hε0)
+0040    have hn' : (0:ℝ) &lt; n := by exact_mod_cast hn
+0041    let d := ⌊(n:ℝ)*ε⌋₊ + 1
+0042    have hd : d ≤ n := by
+0043      apply Nat.succ_le_of_lt
+0044      exact (Nat.floor_lt (mul_nonneg hn'.le he)).2 (by nlinarith)
+0045    have hd' : (n:ℝ)*ε &lt; d := by
+0046      apply (Nat.floor_lt (mul_nonneg hn'.le he)).1
+0047      exact Nat.lt_succ_self _
+0048    let m := n-d
+0049    let t (k : ℕ) := ((n-min k m : ℕ) : ℝ)/(n:ℝ)-ε
+0050    have htm : n-m = d := by dsimp [m]; omega
+0051    have ht0 (k : ℕ) : 0 &lt; t k := by
+0052      have hk : d ≤ n-min k m := by have := min_le_right k m; omega
+0053      have hk' : (d : ℝ) ≤ ((n-min k m : ℕ) : ℝ) := by exact_mod_cast hk
+0054      dsimp [t]
+0055      exact sub_pos.mpr ((lt_div_iff₀ hn').2 (by linarith))
+0056    have ht1 (k : ℕ) : t k ≤ 1-ε := by
+0057      have hk : (↑(n-min k m) : ℝ) ≤ n := by exact_mod_cast Nat.sub_le n (min k m)
+0058      exact sub_le_sub_right ((div_le_one hn').2 hk) ε
+0059    have hanti : Antitone t := by
+0060      intro k j hkj
+0061      have hk : n-min j m ≤ n-min k m := Nat.sub_le_sub_left (min_le_min_right m hkj) n
+0062      exact sub_le_sub_right (div_le_div_of_nonneg_right (by exact_mod_cast hk) hn'.le) ε
+0063    have hstop (k : ℕ) : t (min k m) = t k := by simp [t]
+0064    let a := t m / 2
+0065    have ha : 0 &lt; a := half_pos (ht0 m)
+0066    have hab : a &lt; 1-ε := (half_lt_self (ht0 m)).trans_le (ht1 m)
+0067    have hg (k : ℕ) (hk : k ≤ m) : t k ∈ Icc a (1-ε) :=
+0068      ⟨(half_lt_self (ht0 m)).le.trans (hanti hk),ht1 k⟩
+0069    have hcut (k : ℕ) (i : Fin n) : μ {ω | U i ω &lt; t k} = ENNReal.ofReal (t k) :=
+0070      hu i _ ⟨ht0 k,(ht1 k).trans_lt (by linarith)⟩
+0071    have hsharp := uniform_finite_crossing_of_reverse_submartingale (n := n) (m := m)
+0072      μ he' ha hab U hm hi t ht0 hg (hcut m) (fun l hl =&gt; by
+0073        obtain ⟨𝒢,hM⟩ := uniform_reverse_count_martingale μ (m := m) U hm hi
+0074          t ht0 hanti hstop hcut hl
+0075        exact ⟨𝒢,hM.submartingale⟩)
+0076    apply le_trans _ hsharp
+0077    apply measure_mono_ae
+0078    filter_upwards [ae_all_iff.2 h0] with ω hω hw
+0079    rcases hw with ⟨i,hi',hcnt⟩
+0080    have hib := Finset.mem_Icc.mp hi'
+0081    have hi0 : 0 &lt; (i : ℝ)/(n:ℝ)-ε := by
+0082      by_contra! hnp
+0083      have hz : countLT (fun i =&gt; U i ω) ((i : ℝ)/(n : ℝ)-ε) = 0 := by
+0084        unfold countLT
+0085        rw [Finset.filter_false_of_mem]
+0086        · simp
+0087        · intro j _
+0088          exact not_lt_of_ge (hnp.trans (hω j))
+0089      rw [hz] at hcnt
+0090      omega
+0091    have hid : d ≤ i := by
+0092      apply Nat.succ_le_of_lt
+0093      apply (Nat.floor_lt (mul_nonneg hn'.le he)).2
+0094      have hh := (lt_div_iff₀ hn').1 (sub_pos.mp hi0)
+0095      linarith
+0096    have hk : n-i ≤ m := Nat.sub_le_sub_left hid n
+0097    refine ⟨n-i,hk,?_⟩
+0098    have ht' : t (n-i) = (i:ℝ)/(n:ℝ)-ε := by
+0099      unfold t
+0100      rw [min_eq_left hk, show n-(n-i)=i by omega]
+0101    rw [ht']
+0102    convert (show (i:ℝ) ≤ (countLT (fun j =&gt; U j ω) ((i:ℝ)/(n:ℝ)-ε) : ℝ) by
+0103      exact_mod_cast hcnt) using 1
+0104    · field_simp [hn'.ne']
+0105      ring</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-uniform_reverse_count_martingale" class="decl"><h3><code>uniform_reverse_count_martingale</code></h3><p class="muted">ReverseMartingale.lean · lines 51–140 · sharp DKW supplement</p><p>Construction of the finite reverse martingale using the conditional expectation on observation fibers.</p><pre><code>0051  theorem uniform_reverse_count_martingale {Ω : Type*} [MeasurableSpace Ω]
+0052      (μ : Measure Ω) [IsProbabilityMeasure μ] {n m : ℕ}
+0053      (U : Fin n → Ω → ℝ) (hm : ∀ i, Measurable (U i)) (hi : iIndepFun U μ)
+0054      (t : ℕ → ℝ) (ht : ∀ k, 0 &lt; t k) (htmono : Antitone t)
+0055      (htstop : ∀ k, t (min k m) = t k)
+0056      (hu : ∀ k i, μ {ω | U i ω &lt; t k} = ENNReal.ofReal (t k))
+0057      {l : ℝ} (hl : 0 &lt; l) :
+0058      ∃ 𝒢 : Filtration ℕ ‹MeasurableSpace Ω›,
+0059        Martingale (fun k ω =&gt; (1+l/t k)^(countLT (fun i =&gt; U i ω) (t k))) 𝒢 μ := by
+0060    classical
+0061    let f : ℕ → Ω → ℝ := fun k ω =&gt; (1+l/t k)^(countLT (fun i =&gt; U i ω) (t k))
+0062    let 𝒢 := obsFiltration (m := m) U hm t
+0063    have hadp : Adapted 𝒢 f := by
+0064      intro k
+0065      let j : Fin (m+1) := ⟨min k m, Nat.lt_succ_of_le (min_le_right _ _)⟩
+0066      let lift (v : Fin n → Fin (m+1) → Bool) :=
+0067        (1+l/t k)^((Finset.univ.filter fun i =&gt; v i j = true).card)
+0068      have hg : f k = lift ∘ observe (m := m) U t k := by
+0069        funext ω
+0070        unfold f lift countLT
+0071        congr 1
+0072        apply congrArg Finset.card
+0073        apply Finset.filter_congr
+0074        intro i _
+0075        simp [observe, j, htstop]
+0076      rw [hg]
+0077      exact StronglyMeasurable.comp_measurable
+0078        (StronglyMeasurable.of_discrete (f := lift))
+0079        (comap_measurable (observe (m := m) U t k))
+0080    have hint (k : ℕ) : Integrable (f k) μ := by
+0081      apply Integrable.of_bound
+0082        (((hadp k).mono (𝒢.le k)).aestronglyMeasurable) ((1+l/t k)^n)
+0083      filter_upwards with ω
+0084      have hbase : 1 ≤ 1+l/t k := by linarith [div_pos hl (ht k)]
+0085      have hn : countLT (fun i =&gt; U i ω) (t k) ≤ n := by
+0086        unfold countLT
+0087        simpa using Finset.card_filter_le (s := (Finset.univ : Finset (Fin n)))
+0088          (p := fun i =&gt; U i ω &lt; t k)
+0089      simpa [Real.norm_eq_abs, f, abs_of_nonneg (zero_le_one.trans hbase)] using
+0090        pow_le_pow_right₀ hbase hn
+0091    refine ⟨𝒢,martingale_nat hadp hint ?_⟩
+0092    intro k
+0093    apply condExp_of_finite_fibers μ (observe (m := m) U t k) (obs_measurable U hm t k)
+0094      (f (k+1)) (f k) (hint _) (hint _) (hadp k).aestronglyMeasurable
+0095    intro v
+0096    let C (i : Fin n) := {y : ℝ | ∀ j : Fin (m+1),
+0097      (if j.val ≤ k then decide (y &lt; t j) else false) = v i j}
+0098    have hC : ∀ i, MeasurableSet (C i) := by
+0099      intro i
+0100      rw [show C i = ⋂ j : Fin (m+1), {y : ℝ |
+0101        (if j.val ≤ k then decide (y &lt; t j) else false) = v i j} by ext y; simp [C]]
+0102      apply MeasurableSet.iInter
+0103      intro j
+0104      by_cases hj : j.val ≤ k
+0105      · cases hv : v i j
+0106        · rw [show {y : ℝ | (if j.val ≤ k then decide (y &lt; t j) else false) = false} =
+0107              Ici (t j) by ext y; simp [hj,not_lt]]
+0108          exact measurableSet_Ici
+0109        · rw [show {y : ℝ | (if j.val ≤ k then decide (y &lt; t j) else false) = true} =
+0110              Iio (t j) by ext y; simp [hj]]
+0111          exact measurableSet_Iio
+0112      · cases v i j &lt;;&gt; simp [hj]
+0113    have hcell : ∀ i, C i = Iio (t k) ∨ C i ⊆ Ici (t k) := by
+0114      intro i
+0115      by_cases hh : ∃ z ∈ C i, z &lt; t k
+0116      · obtain ⟨z,hz,hzlt⟩ := hh
+0117        left
+0118        ext y
+0119        change (∀ j : Fin (m+1), (if j.val ≤ k then decide (y &lt; t j) else false) = v i j) ↔ y &lt; t k
+0120        constructor
+0121        · intro hy
+0122          let j : Fin (m+1) := ⟨min k m, Nat.lt_succ_of_le (min_le_right _ _)⟩
+0123          have hE := (hy j).trans (hz j).symm
+0124          simpa [j, min_le_left, htstop, hzlt] using hE
+0125        · intro hy j
+0126          by_cases hj : j.val ≤ k
+0127          · have hzy := hzlt.trans_le (htmono hj)
+0128            have hyy := hy.trans_le (htmono hj)
+0129            simpa [hj,hzy,hyy] using hz j
+0130          · simpa [hj] using hz j
+0131      · right
+0132        intro y hy
+0133        exact le_of_not_gt (fun h =&gt; hh ⟨y,hy,h⟩)
+0134    have hpre : observe (m := m) U t k ⁻¹' {v} = {ω | ∀ i, U i ω ∈ C i} := by
+0135      ext ω
+0136      change observe (m := m) U t k ω = v ↔ _
+0137      simp [funext_iff, observe,C]
+0138    rw [hpre]
+0139    exact (reverse_step_cylinder_integral μ U hm hi (ht (k+1)) (htmono (Nat.le_succ k))
+0140      (hu (k+1)) (hu k) (l := l) C hC hcell).symm</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-common_tilt_quadratic" class="decl"><h3><code>common_tilt_quadratic</code></h3><p class="muted">SharpHandoff.lean · lines 12–24 · sharp DKW supplement</p><p>One exponential tilt attains the quadratic exponent simultaneously over the range of thresholds.</p><pre><code>0012  theorem common_tilt_quadratic {ε a : ℝ} (he : 0 &lt; ε) (ha : 0 &lt; a) (hab : a &lt; 1-ε) :
+0013      ∃ l &gt; 0, ∀ p ∈ Icc a (1-ε), logTilt ε l p ≤ -2 * ε^2 := by
+0014    obtain ⟨c,hc,hmax⟩ := common_tilt_exists he ha hab
+0015    have hc0 : 0 &lt; c := ha.trans_le hc.1
+0016    have hc1 : c+ε &lt; 1 := by linarith [hc.2]
+0017    refine ⟨localTilt ε c,div_pos he (sub_pos.mpr hc.2),fun p hp =&gt; (hmax p hp).trans ?_⟩
+0018    have hh := reverseTilt_le_quadratic hc0 (show c &lt; c+ε by linarith) hc1
+0019    dsimp only at hh
+0020    unfold logTilt localTilt
+0021    have heq : (c+ε-c)/(1-(c+ε)) = ε/(1-ε-c) := by
+0022      congr 1 &lt;;&gt; ring
+0023    rw [heq, show c+ε-c=ε by ring] at hh
+0024    exact hh</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-dkw-maskedScore_sublevel" class="decl"><h3><code>maskedScore_sublevel</code></h3><p class="muted">LearningDynamicsDKW.lean · lines 171–178 · sharp DKW supplement</p><p>The sentinel-masked score has exactly the required error-mass sublevel events.</p><pre><code>0171  theorem maskedScore_sublevel {X : Type*} (score : X → ℝ) (wrong : Set X) {t : ℝ}
+0172      (ht : t ≤ 1) :
+0173      {x | maskedScore score wrong x ≤ t} = {x | score x ≤ t} ∩ wrong := by
+0174    ext x
+0175    by_cases hx : x ∈ wrong
+0176    · simp [maskedScore, hx]
+0177    · have h : ¬ (2 : ℝ) ≤ t := by linarith
+0178      simp [maskedScore, hx, h]</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-complete-exactCoreCutoff" class="decl"><h3><code>exactCoreCutoff</code></h3><p class="muted">ExactCore.lean · lines 25–27</p><p>The explicit cutoff: finite minimum of the inverse envelope over all native sizes from 2 to C.</p><pre><code>0025  def exactCoreCutoff (C K : ℕ) (p : ℝ) : ℝ :=
+0026    let A := (Finset.Icc 2 C).image (fun t =&gt; envelopeInverse t (p / (K : ℝ)))
+0027    if h : A.Nonempty then A.min' h else 1</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-complete-envelopeInverse_spec" class="decl"><h3><code>envelopeInverse_spec</code></h3><p class="muted">ExactCore.lean · lines 14–22</p><p>The selected inverse lies on [0,1] and solves the envelope equation.</p><pre><code>0014  theorem envelopeInverse_spec {n : ℕ} (hn : 2 ≤ n) {z : ℝ} (hz : z ∈ Icc (0 : ℝ) 1) :
+0015      envelopeInverse n z ∈ Icc (0 : ℝ) 1 ∧ omegaBound n (envelopeInverse n z) = z := by
+0016    classical
+0017    have h : z ∈ Icc (omegaBound n 0) (omegaBound n 1) := by
+0018      rwa [omegaBound_zero, omegaBound_one hn]
+0019    have ex : ∃ d ∈ Icc (0 : ℝ) 1, omegaBound n d = z :=
+0020      intermediate_value_Icc zero_le_one (omegaBound_continuous n).continuousOn h
+0021    rw [envelopeInverse, dif_pos ex]
+0022    exact ex.choose_spec</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-complete-core_exact_min_bound" class="decl"><h3><code>core_exact_min_bound</code></h3><p class="muted">ExactCore.lean · lines 246–257</p><p>Equation (7): both mass estimates with the exact denominator.</p><pre><code>0246  theorem core_exact_min_bound {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0247      {C K : ℕ} (hc : 2 ≤ C) (hK : 0 &lt; K) {p : ℝ} (hp : 0 &lt; p) (hp₁ : p &lt; 1)
+0248      (truth : X → Fin C) (U : X → Batch C) (hk : ∀ x, (U x).active.card ≤ K)
+0249      (hM : AEMeasurable (fun x =&gt; (U x).meanEntropy) μ)
+0250      (hH : AEMeasurable (fun x =&gt; (U x).uncertainty) μ)
+0251      (hJ : AEMeasurable (fun x =&gt; (U x).disagreement) μ)
+0252      (hL : AEMeasurable (fun x =&gt; (U x).totalLoss (truth x)) μ) :
+0253      μ {x | ENNReal.ofReal p ≤ max (U x).meanEntropy (U x).uncertainty} ≤ min
+0254        (((∫⁻ x, (U x).disagreement ∂μ) + (∫⁻ x, (U x).uncertainty ∂μ)) / ENNReal.ofReal p)
+0255        ((∫⁻ x, (U x).totalLoss (truth x) ∂μ) / ENNReal.ofReal (exactCoreCutoff C K p)) :=
+0256    le_min (core_first_bound μ (by omega) U (ENNReal.ofReal_pos.mpr hp).ne'
+0257      ENNReal.ofReal_ne_top hM hH hJ) (core_exact_loss_bound μ hc hK hp hp₁ truth U hk hL)</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-complete-core_exact_expansion" class="decl"><h3><code>core_exact_expansion</code></h3><p class="muted">ExactCore.lean · lines 260–278</p><p>Core complement tends to zero under vanishing cross-entropy.</p><pre><code>0260  theorem core_exact_expansion {X : Type*} [MeasurableSpace X]
+0261      (μ : Measure X) {C K : ℕ} (hc : 2 ≤ C) (hK : 0 &lt; K) {p : ℝ}
+0262      (hp : 0 &lt; p) (hp₁ : p &lt; 1)
+0263      (truth : X → Fin C) (U : ℕ → X → Batch C)
+0264      (hk : ∀ n x, (U n x).active.card ≤ K)
+0265      (hm : ∀ n, AEMeasurable (fun x =&gt; (U n x).totalLoss (truth x)) μ)
+0266      (hs : Tendsto (fun n =&gt; ∫⁻ x, (U n x).totalLoss (truth x) ∂μ) atTop (𝓝 0)) :
+0267      Tendsto (fun n =&gt;
+0268        μ {x | ENNReal.ofReal p ≤ max (U n x).meanEntropy (U n x).uncertainty}) atTop (𝓝 0) := by
+0269    have hδ := (exactCoreCutoff_spec hc hK hp hp₁).1
+0270    have h := (ENNReal.continuous_div_const (ENNReal.ofReal (exactCoreCutoff C K p))
+0271      (ENNReal.ofReal_pos.mpr hδ).ne').continuousAt (x := (0 : ℝ≥0∞))
+0272    have ht : Tendsto (fun n =&gt;
+0273        (∫⁻ x, (U n x).totalLoss (truth x) ∂μ) / ENNReal.ofReal (exactCoreCutoff C K p))
+0274        atTop (𝓝 0) := by simpa using h.tendsto.comp hs
+0275    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
+0276      (fun n =&gt; zero_le _) (fun n =&gt; core_exact_loss_bound μ hc hK hp hp₁ truth (U n) (hk n) (hm n))
+0277  
+0278  end</code></pre><small>Back to <a href="#paper-3-14">Theorem 3.14</a></small></article><article id="lean-complete-finite_sample_reliability" class="decl"><h3><code>finite_sample_reliability</code></h3><p class="muted">Prop319.lean · lines 153–193</p><p>Both finite-sample bounds on the same measurable event.</p><pre><code>0153  theorem finite_sample_reliability [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+0154      (ν : Measure Z) [IsProbabilityMeasure ν] {n : ℕ} (hn : 0 &lt; n)
+0155      (X : Fin n → Ω → Z) (hm : ∀ i, Measurable (X i))
+0156      (hi : iIndepFun X μ) (hl : ∀ i, μ.map (X i) = ν)
+0157      (j : Z → ℝ) (hj : Measurable j) (wrong : Set Z) (hw : MeasurableSet wrong)
+0158      {δ : ℝ} (hd0 : 0 &lt; δ) (hd1 : δ &lt; 1) :
+0159      let ε := radius n δ
+0160      ∃ G : Set Ω, MeasurableSet G ∧ μ Gᶜ ≤ ENNReal.ofReal δ ∧
+0161        ∀ ω ∈ G,
+0162          (∀ t ∈ Icc (0 : ℝ) 1, ε &lt; empirical (fun i =&gt; X i ω) j t →
+0163            0 &lt; coverage ν j t ∧
+0164              coreAccuracy (empirical (fun i =&gt; X i ω) j t - ε)
+0165                (empirical (fun i =&gt; X i ω) (LearningDynamicsDKW.maskedScore j wrong) t + ε)
+0166                ≤ coreAccuracy (coverage ν j t) (errorMass ν j wrong t)) ∧
+0167          (∀ κ &gt; ε, 0 ≤ uniformError ν (fun i =&gt; X i ω) j wrong κ ∧
+0168            uniformError ν (fun i =&gt; X i ω) j wrong κ ≤ 2 * ε / κ) := by
+0169    let ε := radius n δ
+0170    let z := LearningDynamicsDKW.maskedScore j wrong
+0171    have hz : Measurable z := maskedScore_measurable hj hw
+0172    let A : Set Ω := {ω | ∃ t : ℝ, ε &lt; |empirical (fun i =&gt; X i ω) j t - cdf (ν.map j) t|}
+0173    let B : Set Ω := {ω | ∃ t : ℝ, ε &lt; |empirical (fun i =&gt; X i ω) z t - cdf (ν.map z) t|}
+0174    have hA : MeasurableSet A :=
+0175      measurableSet_all_real_deviation (fun i =&gt; hj.comp (hm i)) _ _
+0176    have hB : MeasurableSet B :=
+0177      measurableSet_all_real_deviation (fun i =&gt; hz.comp (hm i)) _ _
+0178    refine ⟨(A ∪ B)ᶜ, (hA.union hB).compl, ?_, ?_⟩
+0179    · simpa only [compl_compl] using joint_score_dkw μ ν hn X hm hi hl j z hj hz hd0 hd1
+0180    · intro ω hω
+0181      refine bounds_of_good ν X j wrong (Real.sqrt_nonneg _) (ω := ω) ?_
+0182      intro t ht
+0183      constructor
+0184      · apply le_of_not_gt
+0185        intro h
+0186        apply hω
+0187        apply Or.inl
+0188        exact ⟨t, by rwa [cdf_eq_coverage ν j hj]⟩
+0189      · apply le_of_not_gt
+0190        intro h
+0191        apply hω
+0192        apply Or.inr
+0193        exact ⟨t, by rwa [masked_cdf_eq_errorMass ν j hj wrong hw ht.2]⟩</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-complete-almost_sure_uniform_rate" class="decl"><h3><code>almost_sure_uniform_rate</code></h3><p class="muted">Prop319.lean · lines 235–277</p><p>The almost-sure rate for the supremum over thresholds, with exactly the manuscript’s scale.</p><pre><code>0235  theorem almost_sure_uniform_rate [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+0236      (ν : Measure Z) [IsProbabilityMeasure ν] (X : ℕ → Ω → Z)
+0237      (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X μ)
+0238      (hl : ∀ i, μ.map (X i) = ν)
+0239      (j : Z → ℝ) (hj : Measurable j) (wrong : Set Z) (hw : MeasurableSet wrong)
+0240      {κ : ℝ} (hk : 0 &lt; κ) :
+0241      ∀ᵐ ω ∂μ, (fun n =&gt; uniformError ν (fun i : Fin n =&gt; X i.val ω) j wrong κ)
+0242        =O[atTop] scale := by
+0243    let bad (n : ℕ) := if 2 ≤ n then
+0244      (good ν (fun i : Fin n =&gt; X i.val) j wrong (radius n (failureBudget n)))ᶜ else ∅
+0245    have hb n : μ (bad n) ≤ ENNReal.ofReal (failureBudget n) := by
+0246      by_cases hn : 2 ≤ n
+0247      · have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+0248        simp only [bad, if_pos hn]
+0249        exact finite_sample_good μ ν (by omega) (fun i =&gt; X i.val)
+0250          (fun i =&gt; hm i.val) (iIndepFun.precomp Fin.val_injective hi)
+0251          (fun i =&gt; hl i.val) j hj wrong hw
+0252          (by unfold failureBudget; positivity)
+0253          (by unfold failureBudget; apply (div_lt_one (by positivity)).2; nlinarith)
+0254      · simp [bad, hn]
+0255    have hf : Summable failureBudget := Real.summable_one_div_nat_pow.mpr (by norm_num)
+0256    have hs : (∑' n, μ (bad n)) ≠ ∞ :=
+0257      ((ENNReal.tsum_le_tsum hb).trans_lt hf.tsum_ofReal_lt_top).ne
+0258    have hsmall : ∀ᶠ n in atTop, 2 * scale n &lt; κ := by
+0259      have h := (tendsto_const_nhds.mul scale_tendsto_zero : Tendsto (fun n =&gt; 2 * scale n) atTop (𝓝 (2 * 0)))
+0260      rw [mul_zero] at h
+0261      exact h.eventually (gt_mem_nhds hk)
+0262    filter_upwards [MeasureTheory.ae_eventually_notMem hs] with ω hω
+0263    refine Asymptotics.isBigO_iff.mpr ⟨4 / κ, ?_⟩
+0264    filter_upwards [hω, hsmall, eventually_ge_atTop (2 : ℕ)] with n hgood hk' hn
+0265    have hg : ω ∈ good ν (fun i : Fin n =&gt; X i.val) j wrong (radius n (failureBudget n)) := by
+0266      simpa [bad, hn] using hgood
+0267    have he := radius_le_two_scale hn
+0268    have hbound := (bounds_of_good ν _ j wrong (Real.sqrt_nonneg _) hg).2 κ (he.trans_lt hk')
+0269    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hbound.1,
+0270      abs_of_nonneg (show 0 ≤ scale n from Real.sqrt_nonneg _)]
+0271    calc
+0272      _ ≤ 2 * radius n (failureBudget n) / κ := hbound.2
+0273      _ ≤ 2 * (2 * scale n) / κ :=
+0274        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left he (by norm_num)) hk.le
+0275      _ = 4 / κ * scale n := by ring
+0276  
+0277  end</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-complete-empirical_error_count" class="decl"><h3><code>empirical_error_count</code></h3><p class="muted">Prop319.lean · lines 51–63</p><p>The masked-score CDF equals the fraction of observations accepted and misclassified.</p><pre><code>0051  theorem empirical_error_count {n : ℕ} (Y : Fin n → Z)
+0052      (j : Z → ℝ) (wrong : Set Z) {t : ℝ} (ht : t ≤ 1) :
+0053      empirical Y (LearningDynamicsDKW.maskedScore j wrong) t =
+0054        ((Finset.univ.filter fun i =&gt; j (Y i) ≤ t ∧ Y i ∈ wrong).card : ℝ) / n := by
+0055    classical
+0056    unfold empirical empiricalCDF countLE
+0057    have h : (Finset.univ.filter fun i =&gt; LearningDynamicsDKW.maskedScore j wrong (Y i) ≤ t) =
+0058        (Finset.univ.filter fun i =&gt; j (Y i) ≤ t ∧ Y i ∈ wrong) := by
+0059      ext i
+0060      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+0061      change Y i ∈ {x | LearningDynamicsDKW.maskedScore j wrong x ≤ t} ↔ _
+0062      rw [maskedScore_sublevel j wrong ht]; rfl
+0063    rw [h]</code></pre><small>Back to <a href="#paper-3-19">Proposition 3.19</a></small></article><article id="lean-setup-SingleLearningProcess" class="decl"><h3><code>SingleLearningProcess</code></h3><p class="muted">SingleModelLaw.lean · lines 27–31</p><p>Infinite model sequence with monotone domains and decreasing extended loss.</p><pre><code>0027  structure SingleLearningProcess {X : Type*} [MeasurableSpace X] (μ : Measure X) where
+0028    stage : ℕ → SingleStage X
+0029    measurable_domain : ∀ k, MeasurableSet (stage k).domain
+0030    increasing : Monotone (fun k =&gt; (stage k).domain)
+0031    decreasing : StrictAnti (fun k =&gt; ∫⁻ x, (stage k).localLoss x ∂μ)</code></pre><small>Back to <a href="#paper-2-5">Definition 2.5</a></small></article><article id="lean-setup-SingleLearningProcess-successful" class="decl"><h3><code>SingleLearningProcess.successful</code></h3><p class="muted">SingleModelLaw.lean · lines 33–35</p><p>Vanishing extended cross entropy is the success criterion.</p><pre><code>0033  def SingleLearningProcess.successful {X : Type*} [MeasurableSpace X] {μ : Measure X}
+0034      (U : SingleLearningProcess μ) : Prop :=
+0035    Tendsto (fun k =&gt; ∫⁻ x, (U.stage k).localLoss x ∂μ) atTop (𝓝 0)</code></pre><small>Back to <a href="#paper-2-5">Definition 2.5</a></small></article><article id="lean-setup-single_model_law_exact" class="decl"><h3><code>single_model_law_exact</code></h3><p class="muted">SingleModelLaw.lean · lines 126–174</p><p>The law for a sequence of model predictions, with the subprocess carrying the original learning properties.</p><pre><code>0126  theorem single_model_law_exact {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0127      [IsFiniteMeasure μ] {C : ℕ} (U : ℕ → SingleStage X)
+0128      (hC : ∀ k, (U k).size ≤ C)
+0129      (hH : ∀ k, AEMeasurable (U k).localEntropy μ)
+0130      (hE : ∀ k, AEMeasurable (U k).localLoss μ)
+0131      (hinc : Monotone (fun k =&gt; (U k).domain))
+0132      (hdec : StrictAnti (fun k =&gt; ∫⁻ x, (U k).localLoss x ∂μ))
+0133      (hs : Tendsto (fun k =&gt; ∫⁻ x, (U k).localLoss x ∂μ) atTop (𝓝 0)) :
+0134      let H := fun k =&gt; ∫ x, (U k).localEntropy x ∂μ
+0135      Tendsto H atTop (𝓝 0) ∧
+0136        ∃ σ : ℕ → ℕ, StrictMono σ ∧ (StrictAnti (H ∘ σ) ∨ ∀ k, H (σ k) = 0) ∧ Tendsto (H ∘ σ) atTop (𝓝 0) ∧
+0137          Monotone (fun k =&gt; (U (σ k)).domain) ∧
+0138          StrictAnti (fun k =&gt; ∫⁻ x, (U (σ k)).localLoss x ∂μ) ∧
+0139          Tendsto (fun k =&gt; ∫⁻ x, (U (σ k)).localLoss x ∂μ) atTop (𝓝 0) := by
+0140    intro H
+0141    have hH0 (k : ℕ) : 0 ≤ H k := by
+0142      apply integral_nonneg
+0143      intro x
+0144      by_cases hx : x ∈ (U k).domain
+0145      · simpa [SingleStage.localEntropy, withUncovered, hx] using
+0146          entropy_nonneg (U k).size_ge_two ((U k).predict x)
+0147      · simp [SingleStage.localEntropy, withUncovered, hx]
+0148    have hlim : Tendsto H atTop (𝓝 0) := by
+0149      by_cases hμ : μ = 0
+0150      · simp [H, hμ]
+0151      · letI : NeZero μ := ⟨hμ⟩
+0152        let M := μ.real univ
+0153        let g (i : Fin (C+1)) (s : ℝ) := M * omegaBound i.val (s / M)
+0154        have hg (i : Fin (C+1)) : Tendsto (g i) (𝓝 0) (𝓝 0) := by
+0155          have hc : Continuous (g i) := continuous_const.mul
+0156            ((omegaBound_continuous i.val).comp (continuous_id.div_const M))
+0157          simpa [g] using hc.continuousAt (x := 0).tendsto
+0158        let E (k : ℕ) := ∫⁻ x, (U k).localLoss x ∂μ
+0159        have hs' : Tendsto (fun k =&gt; (E (k+1)).toReal) atTop (𝓝 0) := by
+0160          have hshift : Tendsto (fun k : ℕ =&gt; k+1) atTop atTop :=
+0161            (show StrictMono (fun k : ℕ =&gt; k+1) from fun a b hab =&gt; Nat.add_lt_add_right hab 1).tendsto_atTop
+0162          simpa [E, Function.comp_def] using
+0163            (ENNReal.continuousAt_toReal ENNReal.zero_ne_top).tendsto.comp (hs.comp hshift)
+0164        have hz : Tendsto (fun k =&gt; H (k+1)) atTop (𝓝 0) :=
+0165          vanishing_for_finite_envelopes g hg _ _ hs' (fun k =&gt; hH0 (k+1)) (by
+0166            intro k
+0167            let i : Fin (C+1) := ⟨(U (k+1)).size, Nat.lt_succ_of_le (hC (k+1))⟩
+0168            have hf : E (k+1) ≠ ⊤ := ne_top_of_lt
+0169              (hdec (Nat.succ_pos k) : E (k+1) &lt; E 0)
+0170            exact ⟨i, (U (k+1)).integrated_bound μ (hH (k+1)) (hE (k+1)) hf⟩)
+0171        exact (tendsto_add_atTop_iff_nat 1).mp hz
+0172    obtain ⟨σ, hσ, hanti, ht⟩ := null_subsequence_exact H hH0 hlim
+0173    exact ⟨hlim, σ, hσ, hanti, ht, hinc.comp hσ.monotone,
+0174      hdec.comp_strictMono hσ, hs.comp hσ.tendsto_atTop⟩</code></pre><small>Back to <a href="#paper-2-8">Theorem 2.8</a></small></article><article id="lean-setup-CalibratedMoments-restrict_prediction" class="decl"><h3><code>CalibratedMoments.restrict_prediction</code></h3><p class="muted">SelectedCalibration.lean · lines 37–54</p><p>The indicator of an acceptance set is incorporated into each calibration test.</p><pre><code>0037  theorem CalibratedMoments.restrict_prediction {X : Type*} [MeasurableSpace X] {n : ℕ}
+0038      {μ : Measure X} {p : X → Law n} {truth : X → Fin n}
+0039      (hcal : CalibratedMoments μ p truth) (B : Set (Law n))
+0040      (hB : MeasurableSet (p ⁻¹' B)) :
+0041      CalibratedMoments (μ.restrict (p ⁻¹' B)) p truth := by
+0042    classical
+0043    intro a g hg hb
+0044    let A := p ⁻¹' B
+0045    let g' (q : Law n) := B.indicator g q
+0046    have hg' : (fun x =&gt; g' (p x)) = A.indicator (fun x =&gt; g (p x)) := by
+0047      funext x
+0048      by_cases hx : p x ∈ B &lt;;&gt; simp [g', A, Set.indicator, hx]
+0049    have hbound (q : Law n) : |g' q| ≤ 1 := by
+0050      by_cases hq : q ∈ B &lt;;&gt; simp [g', Set.indicator, hq, hb]
+0051    have h := hcal a g' (hg'.symm ▸ hg.indicator hB) hbound
+0052    rw [← integral_indicator hB, ← integral_indicator hB]
+0053    convert h using 2 &lt;;&gt; funext x &lt;;&gt;
+0054      by_cases hx : p x ∈ B &lt;;&gt; simp [g', Set.indicator, hx]</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a></small></article><article id="lean-setup-calibrated_prediction_core" class="decl"><h3><code>calibrated_prediction_core</code></h3><p class="muted">SelectedCalibration.lean · lines 71–129</p><p>Full selected-domain accuracy bound with calibration assumed on the original domain.</p><pre><code>0071  theorem calibrated_prediction_core {X : Type*} [MeasurableSpace X] (μ : Measure X)
+0072      [IsProbabilityMeasure μ] {n : ℕ} (hn : 2 ≤ n)
+0073      (p : X → Law n) (truth : X → Fin n) (pick : Law n → Fin n)
+0074      (hmax : ∀ x i, (p x).prob i ≤ (p x).prob (pick (p x)))
+0075      (hcal : CalibratedMoments μ p truth)
+0076      (hp : ∀ a, Measurable (fun x =&gt; (p x).prob a))
+0077      (htruth : ∀ a, Measurable (fun x =&gt; atom (truth x) a))
+0078      (hpick : ∀ a, Measurable (fun x =&gt; atom (pick (p x)) a))
+0079      (B : Set (Law n)) (hB : MeasurableSet (p ⁻¹' B)) (hB₀ : μ (p ⁻¹' B) ≠ 0) :
+0080      let A := p ⁻¹' B
+0081      let acc := (∫ x in A, correct (pick (p x)) (truth x) ∂μ) / μ.real A
+0082      acc = (∫ x in A, (p x).prob (pick (p x)) ∂μ) / μ.real A ∧
+0083        confidenceRate n ((∫ x in A, entropy (p x) ∂μ) / μ.real A) ≤ acc ∧
+0084        ∀ h : ℝ, (∀ᵐ x ∂μ.restrict A, entropy (p x) ≤ h) → confidenceRate n h ≤ acc := by
+0085    classical
+0086    intro A acc
+0087    let ν := (μ A)⁻¹ • μ.restrict A
+0088    letI : IsProbabilityMeasure ν := ⟨by
+0089      rw [show ν = (μ A)⁻¹ • μ.restrict A from rfl, Measure.smul_apply, Measure.restrict_apply_univ]
+0090      exact ENNReal.inv_mul_cancel hB₀ (measure_ne_top μ A)⟩
+0091    have hscaled : CalibratedMoments ν p truth :=
+0092      (hcal.restrict_prediction B hB).scale_measure (μ A)⁻¹
+0093    have hAtom₀ (a b : Fin n) : 0 ≤ atom a b := by
+0094      by_cases h : b = a &lt;;&gt; simp [atom,h]
+0095    have hAtom₁ (a b : Fin n) : atom a b ≤ 1 := by
+0096      by_cases h : b = a &lt;;&gt; simp [atom,h]
+0097    have hT (a : Fin n) : Integrable (fun x =&gt; atom (pick (p x)) a * atom (truth x) a) ν :=
+0098      integrable_01 ((hpick a).mul (htruth a)) (fun _ =&gt; mul_nonneg (hAtom₀ ..) (hAtom₀ ..))
+0099        (fun _ =&gt; mul_le_one₀ (hAtom₁ ..) (hAtom₀ ..) (hAtom₁ ..))
+0100    have hP (a : Fin n) : Integrable (fun x =&gt; atom (pick (p x)) a * (p x).prob a) ν :=
+0101      integrable_01 ((hpick a).mul (hp a)) (fun x =&gt; mul_nonneg (hAtom₀ ..) ((p x).nonneg a))
+0102        (fun x =&gt; mul_le_one₀ (hAtom₁ ..) ((p x).nonneg a) ((p x).le_one a))
+0103    have hmE : Measurable (fun x =&gt; entropy (p x)) := by
+0104      unfold entropy entropyRaw
+0105      exact (Finset.measurable_sum _ fun i _ =&gt; Real.continuous_negMulLog.measurable.comp (hp i)).div_const _
+0106    have hmC : Measurable (fun x =&gt; (p x).prob (pick (p x))) := by
+0107      have h (x : X) : (p x).prob (pick (p x)) =
+0108          ∑ i, atom (pick (p x)) i * (p x).prob i := by simp [atom, ite_mul]
+0109      simp_rw [h]
+0110      exact Finset.measurable_sum _ (fun i _ =&gt; (hpick i).mul (hp i))
+0111    have he := integrable_01 (ν := ν) hmE
+0112      (fun x =&gt; entropy_nonneg hn (p x)) (fun x =&gt; entropy_le_one hn (p x))
+0113    have hc := integrable_01 (ν := ν) hmC
+0114      (fun x =&gt; (p x).nonneg _) (fun x =&gt; (p x).le_one _)
+0115    have hf : Integrable (fun x =&gt; confidenceRate n (entropy (p x))) ν :=
+0116      integrable_01 (by unfold confidenceRate; exact ((measurable_const.mul hmE).exp))
+0117        (fun _ =&gt; (Real.exp_pos _).le)
+0118        (fun x =&gt; Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
+0119          (neg_nonpos.mpr (Real.log_nonneg (by exact_mod_cast (show 1 ≤ n by omega))))
+0120          (entropy_nonneg hn (p x))))
+0121    have h := calibrated_selected_accuracy ν hn p truth pick hmax hscaled hpick hT hP he hc hf
+0122    have hnorm (f : X → ℝ) : (∫ x, f x ∂ν) = (∫ x in A, f x ∂μ) / μ.real A := by
+0123      rw [show ν = (μ A)⁻¹ • μ.restrict A from rfl, integral_smul_measure, ENNReal.toReal_inv,
+0124        smul_eq_mul, ← div_eq_inv_mul, measureReal_def]
+0125    refine ⟨?_, ?_, ?_⟩
+0126    · simpa only [hnorm, acc] using h.1
+0127    · simpa only [hnorm, acc] using h.2.1
+0128    · intro t ht
+0129      simpa only [hnorm, acc] using h.2.2 t (Measure.ae_smul_measure ht (μ A)⁻¹)</code></pre><small>Back to <a href="#paper-2-9">Proposition 2.9</a></small></article><article id="lean-native-ensemble-Ensemble-crossEntropy" class="decl"><h3><code>Ensemble.crossEntropy</code></h3><p class="muted">EnsembleProcess.lean · lines 11–13</p><p>The integral uses the native losses summed over active models.</p><pre><code>0011  def Ensemble.crossEntropy {X : Type*} [MeasurableSpace X] {C : ℕ}
+0012      (U : Ensemble (X := X) C) (μ : Measure X) : ℝ≥0∞ :=
+0013    ∫⁻ x, U.localSumLoss x ∂μ</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article id="lean-native-ensemble-NativeEnsembleLearningProcess" class="decl"><h3><code>NativeEnsembleLearningProcess</code></h3><p class="muted">EnsembleProcess.lean · lines 28–35</p><p>The increasing coverage and decreasing ensemble loss are conditions on the actual ensemble sequence.</p><pre><code>0028  structure NativeEnsembleLearningProcess {X : Type*} [MeasurableSpace X]
+0029      (C : ℕ) (μ : Measure X) where
+0030    state : ℕ → Ensemble (X := X) C
+0031    identify : ∀ k, Fin (state k).count ↪ Fin (state (k+1)).count
+0032    increasing : Monotone (fun k =&gt; (state k).knowledgeDomain)
+0033    decreasing : StrictAnti (fun k =&gt; (state k).crossEntropy μ)
+0034  
+0035  namespace NativeEnsembleLearningProcess</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article id="lean-native-ensemble-successful" class="decl"><h3><code>successful</code></h3><p class="muted">EnsembleProcess.lean · lines 41–43</p><p>The computed cross-entropy tends to zero.</p><pre><code>0041  def successful {X : Type*} [MeasurableSpace X] {C : ℕ} {μ : Measure X}
+0042      (P : NativeEnsembleLearningProcess C μ) : Prop :=
+0043    Tendsto P.loss atTop (𝓝 0)</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article id="lean-native-ensemble-created" class="decl"><h3><code>created</code></h3><p class="muted">EnsembleProcess.lean · lines 46–48</p><p>A new model index lies outside the image of the preceding injection.</p><pre><code>0046  def created {X : Type*} [MeasurableSpace X] {C : ℕ} {μ : Measure X}
+0047      (P : NativeEnsembleLearningProcess C μ) (k : ℕ) (i : Fin (P.state (k+1)).count) : Prop :=
+0048    i ∉ Set.range (P.identify k)</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article id="lean-native-ensemble-annihilated" class="decl"><h3><code>annihilated</code></h3><p class="muted">EnsembleProcess.lean · lines 52–54</p><p>A formerly active learner remains indexed, but loses its entire domain.</p><pre><code>0052  def annihilated {X : Type*} [MeasurableSpace X] {C : ℕ} {μ : Measure X}
+0053      (P : NativeEnsembleLearningProcess C μ) (k : ℕ) (i : Fin (P.state k).count) : Prop :=
+0054    ((P.state k).domain i).Nonempty ∧ (P.state (k+1)).domain (P.identify k i) = ∅</code></pre><small>Back to <a href="#paper-3-10">Definition 3.10</a></small></article><article id="lean-aligned-calibrated_ensemble_accuracy_exact" class="decl"><h3><code>calibrated_ensemble_accuracy_exact</code></h3><p class="muted">EnsembleCalibration.lean · lines 16–81</p><p>Both inequalities of (8) from the calibration of each constituent.</p><pre><code>0016  theorem calibrated_ensemble_accuracy_exact {X : Type*} [MeasurableSpace X] (ν : Measure X)
+0017      [IsProbabilityMeasure ν] {K C : ℕ} (hK : 0 &lt; K) (hC : 2 ≤ C)
+0018      (p : X → Fin K → Law C) (truth F : X → Fin C)
+0019      (hp : ∀ i a, Measurable (fun x =&gt; (p x i).prob a))
+0020      (hT : Measurable truth) (hF : Measurable F)
+0021      (hmax : ∀ x a, (average hK (p x)).prob a ≤ (average hK (p x)).prob (F x))
+0022      (hcal : ∀ i, CalibratedMoments ν (fun x =&gt; p x i) truth) :
+0023      let h := (∑ i, ∫ x, entropy (p x i) ∂ν) / (K : ℝ)
+0024      let acc := ν.real {x | F x = truth x}
+0025      (2 * confidenceRate C h - 1 ≤ acc) ∧
+0026        (1 - 2 * Real.log C * h ≤ 2 * confidenceRate C h - 1) := by
+0027    classical
+0028    intro h acc
+0029    have hlog : 0 ≤ Real.log (C : ℝ) :=
+0030      Real.log_nonneg (by exact_mod_cast (show 1 ≤ C by omega))
+0031    have hAtom (a : Fin C) : Measurable (fun x =&gt; atom (truth x) a) :=
+0032      (measurable_of_countable (fun z : Fin C =&gt; atom z a)).comp hT
+0033    have hAtom₀ (a b : Fin C) : 0 ≤ atom a b := by
+0034      by_cases hz : b = a &lt;;&gt; simp [atom,hz]
+0035    have hAtom₁ (a b : Fin C) : atom a b ≤ 1 := by
+0036      by_cases hz : b = a &lt;;&gt; simp [atom,hz]
+0037    have hEntropy (i : Fin K) : Measurable (fun x =&gt; entropy (p x i)) := by
+0038      unfold entropy entropyRaw
+0039      exact (Finset.measurable_sum _ fun a _ =&gt; Real.continuous_negMulLog.measurable.comp (hp i a)).div_const _
+0040    have hE (i : Fin K) : Integrable (fun x =&gt; entropy (p x i)) ν :=
+0041      integrable_unit (hEntropy i) (fun x =&gt; entropy_nonneg hC (p x i))
+0042        (fun x =&gt; entropy_le_one hC (p x i))
+0043    have hG (i : Fin K) : Integrable (fun x =&gt; confidenceRate C (entropy (p x i))) ν :=
+0044      integrable_unit (by unfold confidenceRate; exact (measurable_const.mul (hEntropy i)).exp)
+0045        (fun _ =&gt; (Real.exp_pos _).le)
+0046        (fun x =&gt; Real.exp_le_one_iff.mpr &lt;| mul_nonpos_of_nonpos_of_nonneg
+0047          (neg_nonpos.mpr hlog) (entropy_nonneg hC (p x i)))
+0048    have hProduct (i : Fin K) (a : Fin C) :
+0049        Integrable (fun x =&gt; (p x i).prob a * (p x i).prob a) ν :=
+0050      integrable_unit ((hp i a).mul (hp i a)) (fun _ =&gt; mul_self_nonneg _)
+0051        (fun x =&gt; mul_le_one₀ ((p x i).le_one a) ((p x i).nonneg a) ((p x i).le_one a))
+0052    have hK₂ (i : Fin K) : Integrable (fun x =&gt; ∑ a, (p x i).prob a * (p x i).prob a) ν :=
+0053      integrable_finset_sum _ (fun a _ =&gt; hProduct i a)
+0054    have hCross (i : Fin K) (a : Fin C) :
+0055        Integrable (fun x =&gt; (p x i).prob a * atom (truth x) a) ν :=
+0056      integrable_unit ((hp i a).mul (hAtom a))
+0057        (fun x =&gt; mul_nonneg ((p x i).nonneg a) (hAtom₀ _ _))
+0058        (fun x =&gt; mul_le_one₀ ((p x i).le_one a) (hAtom₀ _ _) (hAtom₁ _ _))
+0059    have hTruth (i : Fin K) : Integrable (fun x =&gt; (p x i).prob (truth x)) ν := by
+0060      have he (x : X) : (p x i).prob (truth x) = ∑ a, (p x i).prob a * atom (truth x) a := by
+0061        simp [atom,mul_ite]
+0062      simp_rw [he]
+0063      exact integrable_finset_sum _ (fun a _ =&gt; hCross i a)
+0064    let D : Set X := {x | F x = truth x}
+0065    have hD : MeasurableSet D := measurableSet_eq_fun_of_countable hF hT
+0066    have hInd : (fun x =&gt; correct (F x) (truth x)) = D.indicator (fun _ =&gt; (1 : ℝ)) := by
+0067      funext x
+0068      by_cases hx : F x = truth x &lt;;&gt; simp [D, correct, Set.indicator, hx]
+0069    have hCorrect : Integrable (fun x =&gt; correct (F x) (truth x)) ν := by
+0070      rw [hInd]
+0071      exact (integrable_const _).indicator hD
+0072    have hInt : (∫ x, correct (F x) (truth x) ∂ν) = acc := by
+0073      rw [hInd, integral_indicator_const 1 hD]
+0074      simp [acc,D]
+0075    have hb := ensemble_jensen_accuracy ν hK hC p truth F hmax hE hG hK₂ hTruth hCorrect
+0076      (fun i =&gt; calibration_collision_identity ν _ truth (hcal i) (hp i) (hCross i) (hProduct i))
+0077    have hl : 1 - 2 * Real.log (C : ℝ) * h ≤ 2 * confidenceRate C h - 1 := by
+0078      have hh := Real.add_one_le_exp (-Real.log (C : ℝ) * h)
+0079      unfold confidenceRate
+0080      linarith
+0081    exact ⟨by simpa only [h, hInt] using hb, hl⟩</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article id="lean-aligned-calibrated_ensemble_accuracy_tendsto_one" class="decl"><h3><code>calibrated_ensemble_accuracy_tendsto_one</code></h3><p class="muted">EnsembleCalibration.lean · lines 84–91</p><p>The bounds squeeze accuracy to one as averaged common entropy vanishes.</p><pre><code>0084  theorem calibrated_ensemble_accuracy_tendsto_one {C : ℕ} (h acc : ℕ → ℝ)
+0085      (ht : Tendsto h atTop (𝓝 0))
+0086      (hlo : ∀ k, 1 - 2 * Real.log C * h k ≤ acc k) (hhi : ∀ k, acc k ≤ 1) :
+0087      Tendsto acc atTop (𝓝 1) := by
+0088    have hb := (tendsto_const_nhds (x := (1 : ℝ))).sub
+0089      ((tendsto_const_nhds (x := 2 * Real.log (C : ℝ))).mul ht)
+0090    simp only [mul_zero, sub_zero] at hb
+0091    exact tendsto_of_tendsto_of_tendsto_of_le_of_le hb tendsto_const_nhds hlo hhi</code></pre><small>Back to <a href="#paper-3-16">Proposition 3.16</a></small></article><article id="lean-aligned-ValidationCore" class="decl"><h3><code>ValidationCore</code></h3><p class="muted">EmpiricalCore.lean · lines 13–24</p><p>Fixed measurable JS score and prediction/ground-truth maps.</p><pre><code>0013  structure ValidationCore (X : Type*) [MeasurableSpace X] (C : ℕ) where
+0014    score : X → ℝ
+0015    score_mem : ∀ x, score x ∈ Icc (0 : ℝ) 1
+0016    score_measurable : Measurable score
+0017    predict : X → Fin C
+0018    truth : X → Fin C
+0019    predict_measurable : Measurable predict
+0020    truth_measurable : Measurable truth
+0021  
+0022  namespace ValidationCore
+0023  
+0024  variable {X : Type*} [MeasurableSpace X] {C : ℕ} (v : ValidationCore X C)</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article id="lean-aligned-populationAccuracy" class="decl"><h3><code>populationAccuracy</code></h3><p class="muted">EmpiricalCore.lean · lines 49–52</p><p>Population accuracy on positive-coverage cores.</p><pre><code>0049  def populationAccuracy (ν : Measure X) (t : ℝ) : Option ℝ :=
+0050    if 0 &lt; v.populationCoverage ν t then
+0051      some (coreAccuracy (v.populationCoverage ν t) (v.populationErrors ν t))
+0052    else none</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article id="lean-aligned-empiricalAccuracy" class="decl"><h3><code>empiricalAccuracy</code></h3><p class="muted">EmpiricalCore.lean · lines 55–58</p><p>Empirical accuracy as one minus the error count over the acceptance count, with the zero-denominator case explicit.</p><pre><code>0055  def empiricalAccuracy {n : ℕ} (s : Fin n → X) (t : ℝ) : Option ℝ :=
+0056    if 0 &lt; v.acceptedCount s t then
+0057      some (1 - (v.errorCount s t : ℝ) / v.acceptedCount s t)
+0058    else none</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article id="lean-aligned-empiricalAccuracy_total" class="decl"><h3><code>empiricalAccuracy_total</code></h3><p class="muted">EmpiricalCore.lean · lines 81–95</p><p>The total extension gives the masked-score expression used in Proposition 3.19.</p><pre><code>0081  theorem empiricalAccuracy_total {n : ℕ} (hn : 0 &lt; n) (s : Fin n → X)
+0082      {t : ℝ} (ht : t ≤ 1) :
+0083      (v.empiricalAccuracy s t).getD 1 =
+0084        coreAccuracy (LearningDynamicsProp319.empirical s v.score t)
+0085          (LearningDynamicsProp319.empirical s (LearningDynamicsDKW.maskedScore v.score v.wrong) t) := by
+0086    rw [LearningDynamicsProp319.empirical_error_count _ _ _ ht, ← v.empiricalCoverage_eq_validation_empirical]
+0087    change _ = coreAccuracy ((v.acceptedCount s t : ℝ) / n) ((v.errorCount s t : ℝ) / n)
+0088    by_cases hc : 0 &lt; v.acceptedCount s t
+0089    · have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+0090      have hc' : (v.acceptedCount s t : ℝ) ≠ 0 := by exact_mod_cast hc.ne'
+0091      simp only [empiricalAccuracy, if_pos hc, Option.getD_some, coreAccuracy]
+0092      congr 1
+0093      field_simp
+0094    · have hz : v.acceptedCount s t = 0 := Nat.eq_zero_of_not_pos hc
+0095      simp [empiricalAccuracy, hz, coreAccuracy]</code></pre><small>Back to <a href="#paper-3-18">Definition 3.18</a></small></article><article id="lean-aligned-LifelongLearningProcess" class="decl"><h3><code>LifelongLearningProcess</code></h3><p class="muted">LifelongFormal.lean · lines 40–48</p><p>Positive tolerance, realized-path recurrence and retention, and the family of environmental sampling laws.</p><pre><code>0040  structure LifelongLearningProcess {Ω X E A : Type*}
+0041      [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
+0042      (ν : Measure Ω) [IsProbabilityMeasure ν]
+0043      (dataTopology : TopologicalSpace X) (laws : EnvironmentFamily X E)
+0044      (model : Learner X E A) (evaluate : A → E → ℝ)
+0045      (memory : A → ℝ) (ε : ℝ) where
+0046    tolerance_pos : 0 &lt; ε
+0047    path : Ω → LifelongPath model evaluate memory ε
+0048    sampling : EnvironmentSampling ν laws (fun ω =&gt; (path ω).env) (fun ω =&gt; (path ω).sample)</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article id="lean-aligned-EnvironmentSampling" class="decl"><h3><code>EnvironmentSampling</code></h3><p class="muted">LifelongFormal.lean · lines 12–22</p><p>The conditional law of the sample is specified by its intersections with measurable current-environment events.</p><pre><code>0012  structure EnvironmentSampling {Ω X E : Type*}
+0013      [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
+0014      (ν : Measure Ω) (laws : EnvironmentFamily X E)
+0015      (env : Ω → ℕ → E) (sample : Ω → ℕ → X) : Prop where
+0016    measurable_env : ∀ i, Measurable (fun ω =&gt; env ω i)
+0017    measurable_sample : ∀ i, Measurable (fun ω =&gt; sample ω i)
+0018    measurable_law_eval : ∀ i D, MeasurableSet D →
+0019      AEMeasurable (fun ω =&gt; (laws.measure (env ω i)) D) ν
+0020    rectangles : ∀ i B D, MeasurableSet B → MeasurableSet D →
+0021      ν ({ω | env ω i ∈ B} ∩ {ω | sample ω i ∈ D}) =
+0022        ∫⁻ ω in {ω | env ω i ∈ B}, (laws.measure (env ω i)) D ∂ν</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article id="lean-aligned-EnvironmentSampling-map_sample_of_fixed_env" class="decl"><h3><code>EnvironmentSampling.map_sample_of_fixed_env</code></h3><p class="muted">LifelongFormal.lean · lines 26–35</p><p>A deterministic environment gives the prescribed sample marginal.</p><pre><code>0026  theorem EnvironmentSampling.map_sample_of_fixed_env {Ω X E : Type*}
+0027      [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
+0028      {ν : Measure Ω} [IsProbabilityMeasure ν] {laws : EnvironmentFamily X E}
+0029      {env : Ω → ℕ → E} {sample : Ω → ℕ → X}
+0030      (h : EnvironmentSampling ν laws env sample) (i : ℕ) (e : E)
+0031      (he : ∀ ω, env ω i = e) :
+0032      Measure.map (fun ω =&gt; sample ω i) ν = laws.measure e := by
+0033    ext D hD
+0034    rw [Measure.map_apply (h.measurable_sample i) hD]
+0035    simpa [he] using h.rectangles i Set.univ D MeasurableSet.univ hD</code></pre><small>Back to <a href="#paper-4-1">Definition 4.1</a></small></article><article id="lean-aligned-LifelongEnsembleLearningProcess" class="decl"><h3><code>LifelongEnsembleLearningProcess</code></h3><p class="muted">LifelongFormal.lean · lines 53–60</p><p>The ensemble path conditions and environment-dependent sampling in one definition.</p><pre><code>0053  structure LifelongEnsembleLearningProcess {Ω X E A : Type}
+0054      [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
+0055      (ν : Measure Ω) [IsProbabilityMeasure ν]
+0056      (dataTopology : TopologicalSpace X) (laws : EnvironmentFamily X E)
+0057      (evaluate : A → E → ℝ) (memory : ∀ n, (Fin n → A) → ℝ) (ε : ℝ) where
+0058    tolerance_pos : 0 &lt; ε
+0059    path : Ω → LifelongEnsemblePath X E A evaluate memory ε
+0060    sampling : EnvironmentSampling ν laws (fun ω =&gt; (path ω).env) (fun ω =&gt; (path ω).sample)</code></pre><small>Back to <a href="#paper-4-2">Definition 4.2</a></small></article></section><section class="summary"><h2>Reproduce the check</h2><p>The unified package pins Lean 4.24.0 and its Mathlib revision. The default build completed 2593 jobs with warnings treated as errors. No admitted proof or extra axiom is used. Selected module SHA-256 digests:</p><ul><li>LearningDynamics.lean: <code>4a933b064a32d6158b047dc33ea3b27f2f22edf573c7c62be747b5f40f28093b</code></li><li>LearningDynamicsSupplement.lean: <code>f80e0489916bb31c062287eb397d550d574512729e103961da284f6e7a03fa31</code></li><li>LearningDynamicsVerification.lean: <code>03851bb785a8edfe867df599e12572893d1e87753b89829c44bc8d5319dcb219</code></li><li>SharpDKW.lean: <code>63d1215a236d54c826551b777881f4243ee3cf8679a3ca1afb981a27fc1c2dac</code></li><li>SharpUniform.lean: <code>42c61078f926f2c678c1f826c5f26887773d86cc3398884b7471b35385ff31bc</code></li><li>ReverseMartingale.lean: <code>8a1a76e081b35b604fa034385b6eb98d4bb8c402cb8d3ed2d37a6a83f330578b</code></li><li>SharpHandoff.lean: <code>c351f7949359f82225d2d86d6b4e47dcb56885a153ce4a956cfbd090cd6388af</code></li><li>ExactCore.lean: <code>7bfe759565870218c70852a32c7e1ea91dae4717384480c082265f63545a247f</code></li><li>Prop319.lean: <code>6a91920f575f186f5bf7cca14af063abf3e87a617aa2b5fffa59b71244218acc</code></li><li>SingleModelLaw.lean: <code>7bbbd9b77e7c4acc3a27b9c3d48eb2d56f0f2653104e2201c4a2518ccb8b5902</code></li><li>SelectedCalibration.lean: <code>941b9773d07a99e9adabe698693c36bc9192696faa3cbd0e1d3523e70fb9b95b</code></li><li>EnsembleProcess.lean: <code>92ae50de30f7a16bf222341bbefb91ff68ca20cfddc5ec22b082026f0b86c874</code></li><li>EnsembleCalibration.lean: <code>86dc791e081d5c8f204f35158f619d853027aadda235f8458c044035e5c8835e</code></li><li>EmpiricalCore.lean: <code>70b6ec348be3b6fec0b7c23ac29d53c390649761a243f235264e92645719c93a</code></li><li>LifelongFormal.lean: <code>69ebd6647142cd1aa908be8bc427ed6a436b3727c864c529a953590a9f754148</code></li><li>LearningDynamicsComplete.lean: <code>b10bb1f20111eddcbe33f429b35035e6bf1e9dba1058c6504cfe4b67e5bbe2dd</code></li></ul></section></main><script>const q=document.querySelector('#q'), f=document.querySelector('#f'), rs=[...document.querySelectorAll('tbody tr')];function ui(){let n=0;for(const r of rs){r.hidden=!(r.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(!f.value||r.dataset.status===f.value));n+=!r.hidden;}for(const p of document.querySelectorAll('.part'))p.hidden=!p.querySelector('tbody tr:not([hidden])');document.querySelector('#count').textContent=n+' of '+rs.length+' entries';}q.addEventListener('input',ui);f.addEventListener('change',ui);document.querySelector('#clear').addEventListener('click',()=>{q.value='';f.value='';ui();q.focus();});window.addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));if(t?.matches('tr')&&t.hidden){q.value='';f.value='';ui();t.scrollIntoView();}});ui();</script></body></html>

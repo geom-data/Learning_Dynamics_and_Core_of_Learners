@@ -1,0 +1,27 @@
+import ExactCore
+import Prop319
+import DKWProgress
+import SingleModelLaw
+import SelectedCalibration
+import EnsembleProcess
+import EnsembleCalibration
+import EmpiricalCore
+import LifelongFormal
+
+#print axioms LearningDynamics312.core_exact_min_bound
+#print axioms LearningDynamics312.core_exact_expansion
+#print axioms LearningDynamicsDKW.dkw_massart
+#print axioms LearningDynamicsDKW.joint_score_dkw
+#print axioms LearningDynamicsProp319.finite_sample_reliability
+#print axioms LearningDynamicsProp319.almost_sure_uniform_rate
+
+#print axioms LearningDynamics.single_model_law_exact
+#print axioms LearningDynamics.calibrated_selected_accuracy
+
+#print axioms LearningDynamics.calibrated_prediction_core
+
+#print axioms LearningDynamics.calibrated_ensemble_accuracy_exact
+#print axioms LearningDynamics.calibrated_ensemble_accuracy_tendsto_one
+#print axioms LearningDynamics.ValidationCore.empiricalAccuracy_total
+#print axioms LearningDynamics.LifelongLearningProcess
+#print axioms LearningDynamics.LifelongEnsembleLearningProcess
