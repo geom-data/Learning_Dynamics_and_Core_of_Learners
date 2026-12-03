@@ -1,9 +1,11 @@
 # Learning Dynamics and Core of Learners experiments
 
-This repository contains the experimental part for the paper:
+This repository contains the Lean formalization of the theoretical results and the code for the experiments in the paper:
 
 **Learning Dynamics and the Core of Learners**  
 Paper (arXiv): https://arxiv.org/abs/2602.05026
+
+**Lean formalization:** See [`lean/README.md`](lean/README.md) for build instructions and the map from statements in the paper to their Lean counterparts.
 
 We conduct experiment to (i) compare entropy-based uncertainty of ensemble of multiple classifiers and single models, (ii) evaluate memory formation accross environments under the proposed learning dynamics for ensembles with implementation of a two-generation logifold (IMM: Immunization Mechanism), and (iii) study IMM behaviour against transfer-based adversarial attacks in terms of core accuracy and core coverage.
 
